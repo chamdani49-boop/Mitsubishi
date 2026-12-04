@@ -363,7 +363,6 @@ const PROMOS=[{c:'#E4002B',a:'DP ringan',b:'DP mulai 10%',d:'Untuk Xpander & XFO
 const TX={role:'Sales Executive Mitsubishi · Surabaya',title:'Konsultasi bersama Dani',tag:'Saya bantu pilih unit, hitung simulasi kredit, dan atur test drive sampai serah terima.',addr:ADDR,pin:'1234',sn:'Mitsubishi Surabaya Lidah Wetan',h1:'Senin–Sabtu 08.30–17.00',h2:'Minggu 09.00–15.00',vt:'Video dari Dani',st:'Ikuti Dani di sosial media'};
 const LINKS=[{l:'Instagram',ak:'',u:''},{l:'TikTok',ak:'',u:''},{l:'YouTube',ak:'',u:''},{l:'Website',ak:'',u:''}];
 S.ao={};
-const M={leasing:LEAS,videos:VID,blocks:BLK,rate:RATE,sales:SALES,tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,links:LINKS,cars:CARS};
 const ap=(a,b)=>{if(Array.isArray(b)){a.length=0;a.push(...b)}};
 /* MITRA PEMBIAYAAN: dikelola di dasbor (tab "Mitra pembiayaan"): tampil/sembunyi, tambah, urutkan, unggah logo.
    Logo: foto unggahan > logo otomatis dari situs resmi (domain) > kotak warna berisi teks singkat. */
@@ -376,6 +375,7 @@ const d=String(x.d||'').replace(/^https?:\/\//,'').split('/')[0];if(!d)return bd
 const u=x.g?'https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(d):'https://icons.duckduckgo.com/ip3/'+encodeURIComponent(d)+'.ico';
 return `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" ${fb} onload="if(this.naturalWidth<16)this.onerror()">`};
 const lgs=()=>{const a=LEAS.filter(x=>x.on!==false&&x.n);if(!a.length)return '';const t=a.map(x=>`<span>${lgi(x)}${esc(lnm(x))}</span>`).join('')+'<span style="color:var(--red)">+ puluhan lainnya</span>';return `<div class="lg"><div class="lgt">${t}<i aria-hidden="true" style="display:contents">${t}</i></div></div>`};
+const M={leasing:LEAS,videos:VID,blocks:BLK,rate:RATE,sales:SALES,tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,links:LINKS,cars:CARS};
 const applyLs=()=>{LSN.length=0;LSN.push('Semua leasing & bank',...LEAS.filter(x=>x.on!==false&&x.n).map(lnm))};
 (()=>{let e={};try{e=JSON.parse($('#cfg').textContent)||{}}catch(x){}const l=load('mcfg',null),D=l&&(l.ts||0)>=(e.ts||0)?l:e;if(!D||!D.ts)return;
 Object.assign(SALES,D.sales||{});Object.assign(RATE,D.rate||{});Object.assign(TX,D.tx||{});Object.assign(IMG,D.img||{});
