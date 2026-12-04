@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dani · Sales Executive Mitsubishi Surabaya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#EEF0F3;--sf:#fff;--ink:#14161A;--mu:#6A707B;--ln:#DFE2E7;--red:#E4002B;--dk:#15171C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0E11;--sf:#181A1F;--ink:#F2F3F5;--mu:#9299A6;--ln:#2A2D34;--dk:#202329;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0E11;--sf:#181A1F;--ink:#F2F3F5;--mu:#9299A6;--ln:#2A2D34;--dk:#202329;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Sora,system-ui,sans-serif;padding-bottom:84px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+.top>div{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.logo i{width:26px;height:26px;position:relative;display:block}
+.logo i::before,.logo i::after,.logo b{content:"";position:absolute;width:11px;height:11px;background:var(--red);transform:rotate(45deg)}
+.logo i::before{left:7.5px;top:0}.logo i::after{left:0;top:13px}.logo b{left:15px;top:13px}
+.nav{display:none;gap:4px;margin-left:auto}
+.nav button{padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mu)}
+.nav button.on{background:var(--ink);color:var(--bg)}
+.tg{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mu);padding:6px 0;border-radius:12px;position:relative}
+.bn button.on{color:var(--red)}
+.bn em{position:absolute;top:2px;left:55%;background:var(--red);color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px}
+main{max-width:1180px;margin:auto;padding:16px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.15}
+h2{font-size:20px;margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:13px;color:var(--red);font-weight:600;cursor:pointer}
+.hero{background:var(--dk);color:#fff;border-radius:26px;padding:22px 20px 18px;position:relative;overflow:hidden;display:grid;gap:8px;touch-action:pan-y}
+.hero::before{content:"";position:absolute;right:-60px;top:-40px;width:60%;height:140%;background:var(--red);transform:skewX(-18deg);opacity:.92;transition:.4s}
+.hero>*{position:relative}
+.hero h1{font-size:34px;font-weight:800}
+.hero p{color:#ffffffb8;max-width:34ch;font-size:13.5px}
+.hero .car{width:100%;max-width:520px;margin:6px auto 0;transition:.3s;filter:drop-shadow(0 14px 18px #0006)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff55;transition:.2s}
+.chip.on{border-color:#fff;transform:scale(1.18)}
+.btn{background:var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;transition:.15s}
+.btn:active{transform:scale(.96)}
+.btn.g{background:transparent;border:1.5px solid var(--ln);color:var(--ink)}
+.hero .btn.g{color:#fff;border-color:#fff6}
+.price{font-weight:800;font-size:18px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.pill{padding:9px 16px;border-radius:99px;background:var(--sf);border:1px solid var(--ln);font-weight:600;white-space:nowrap;font-size:13.5px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.promo{flex:0 0 78%;max-width:340px;scroll-snap-align:start;border-radius:20px;padding:18px;color:#fff;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+.promo b{font-size:30px;line-height:1}.promo small{opacity:.85}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.card .im{background:linear-gradient(160deg,var(--bg),var(--sf));padding:26px 16px 8px}
+.card .bd{padding:12px 16px 16px;display:grid;gap:6px}
+.card h3{font-size:17px}.sp{color:var(--mu);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap}
+.tag{position:absolute;left:12px;top:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.hb{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;z-index:2}
+.hb.on{color:var(--red)}.hb.on svg{fill:var(--red)}
+.cb{font-size:12.5px;font-weight:600;color:var(--mu);display:flex;align-items:center;gap:6px;padding:4px 0}
+.cb.on{color:var(--red)}
+.car{display:block;width:100%}
+.srch{display:flex;gap:10px;margin-bottom:12px}
+.srch input,.srch select,.f input,.f select{flex:1;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;min-width:0;outline:none}
+.srch input:focus,.f input:focus,.f select:focus{border-color:var(--red)}
+.cmpbar[hidden]{display:none}.cmpbar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:19;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px}
+.cmpbar span{flex:1}.cmpbar .btn{padding:8px 14px;font-size:13px}
+.ov{position:fixed;inset:0;z-index:40;background:#000a;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex;animation:fd .2s}
+.sh{background:var(--sf);width:100%;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sh::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--ln);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(60%)}}@keyframes fd{from{opacity:0}}
+.x{float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.spec div{background:var(--bg);border-radius:14px;padding:10px 14px}.spec small{color:var(--mu);display:block;font-size:11.5px}.spec b{font-size:14.5px}
+.dk{background:var(--dk);border-radius:22px;padding:14px;margin-top:10px}.dk .car{max-width:420px;margin:auto}
+.dk .row{justify-content:center;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:10px 6px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{font-size:14px}td:first-child{color:var(--mu)}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:20px;display:grid;gap:16px}
+.f{display:grid;gap:12px}.f label{font-size:12.5px;font-weight:600;color:var(--mu);display:grid;gap:6px}
+input[type=range]{accent-color:var(--red);width:100%;padding:0;border:0}
+.big{font-size:36px;font-weight:800;color:var(--red);letter-spacing:-.03em}
+.bar{height:10px;border-radius:9px;background:var(--red);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.two{display:grid;gap:16px}
+.empty{text-align:center;padding:48px 16px;color:var(--mu)}.empty h3{color:var(--ink);margin-bottom:6px}
+.bk{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:600;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hn{display:flex;gap:8px;margin-left:auto}.hn button{width:38px;height:38px;border-radius:50%;border:1.5px solid #fff6;color:#fff;display:grid;place-items:center}
+.tg+.tg{margin-left:0}.map{border-radius:22px;overflow:hidden;border:1px solid var(--ln)}.map svg{display:block;width:100%}.map .l{fill:var(--ln)}.map .b{fill:var(--bg)}.map .g{fill:#BFD9C2}.map .r{stroke:var(--sf);fill:none}.map .t{fill:var(--mu);font:600 9px Sora,sans-serif}.ctc a.btn{text-align:center;text-decoration:none}.qt{border:1.5px dashed var(--ln);border-radius:18px;padding:16px;white-space:pre-wrap;font-size:13.5px;background:var(--bg);margin:12px 0}.av{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}.ck{display:flex;gap:10px;align-items:center}.ck input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.dn{font-weight:600;font-size:10.5px;color:var(--red);border-left:2px solid var(--red);padding-left:8px;line-height:1.2;letter-spacing:0}
+.me{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--red);border-radius:22px;padding:18px;display:grid;gap:12px;margin-top:16px}
+.me q{font-weight:800;font-size:18px;letter-spacing:-.02em;quotes:none}
+.cp{display:flex;gap:6px;flex-wrap:wrap}.cp span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--ln)}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lg span{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 4px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:800;font-size:10.5px;letter-spacing:-.02em;line-height:1.15}
+.sig{text-align:center;color:var(--mu);font-size:12.5px;padding:32px 0 8px}.sig b{display:block;color:var(--ink);font:italic 400 26px Georgia,serif;margin:2px 0}
+.ld{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:grid;gap:8px}.ld.od{border-color:var(--red)}.ld select,.ld input{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-width:0;width:100%}.tt{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.04em}.sc .ld{flex:0 0 78%;max-width:320px;scroll-snap-align:start}.bnr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:16px}.bi{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/8;cursor:pointer;background:#15171C}
+.ph{position:absolute;inset:0}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph.sq{position:relative;inset:auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden}
+.ph.np{background:linear-gradient(135deg,#15171C,#3a0f17 60%,#E4002B)}.ph.np::after{content:attr(data-l);position:absolute;right:12px;top:10px;font-size:10px;font-weight:700;color:#fffb;border:1px dashed #fff7;padding:3px 8px;border-radius:8px}
+.bt{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;color:#fff;background:linear-gradient(transparent,#000b);display:grid;gap:2px}.bt b{font-size:20px;letter-spacing:-.02em}.bt small{opacity:.9}
+.sp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sp2 div{background:var(--bg);border-radius:12px;padding:10px}.sp2 small{display:block;color:var(--mu);font-size:11.5px}.sd{position:absolute;left:10px;top:10px;z-index:2;background:#14161A;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;letter-spacing:.06em}.sd.ok{background:#1E9E5A}.ld.sold{opacity:.75}.ld.sold img{filter:grayscale(1)}.pt{flex:0 0 62%;max-width:270px;scroll-snap-align:start;position:relative;aspect-ratio:720/1147;border-radius:20px;overflow:hidden;cursor:pointer;background:#15171C;border:1px solid rgba(255,255,255,.2)}.pt .ph{position:absolute;inset:0}details.ad{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 14px}details.ad summary{padding:14px 0;font-weight:700;cursor:pointer}.ad label{font-size:12.5px;font-weight:600;color:var(--mu);display:grid;gap:6px;margin-bottom:10px}.ad input,.ad select,.ad textarea{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;width:100%;min-width:0;color:var(--ink)}.ad textarea{min-height:76px}.ad .ld{margin-bottom:12px}.qi{width:100%;border-radius:14px;border:1px solid var(--ln);margin:12px 0}.f select{width:100%}
+@media (min-width:640px){.lg{grid-template-columns:repeat(8,1fr)}}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.promo{flex-basis:300px}.spec{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){
+body{padding-bottom:40px}.bn{display:none}.nav{display:flex}.tg{margin-left:0}
+main{padding:28px 24px}.hero{grid-template-columns:1fr 1.2fr;align-items:center;padding:44px 48px;gap:20px}.hero h1{font-size:56px}.hero .car{grid-column:2;grid-row:1/6}
+.grid{grid-template-columns:repeat(3,1fr)}.sc{margin:0;padding:0}.promo{flex:1;max-width:none}
+.two{grid-template-columns:1.2fr 1fr}.cmpbar{left:50%;right:auto;transform:translateX(-50%);bottom:24px;width:460px}
+.ov{align-items:center}.sh{width:760px;border-radius:28px}.sh::before{display:none}.toast{bottom:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ad{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 16px}
+.ad>summary{padding:16px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.ad>summary::-webkit-details-marker,.it>summary::-webkit-details-marker{display:none}
+.ad>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--mu)}.ad[open]>summary::after{content:"–"}
+.ad>summary em{font-style:normal;font-size:12px;background:var(--bg);border-radius:99px;padding:2px 10px;color:var(--mu)}
+.it{border-top:1px solid var(--ln)}.it>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0}
+.it>summary span{display:grid;min-width:0}.it>summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it>summary small,.nt{color:var(--mu);font-size:12.5px}.nt{display:block;margin:-6px 0 10px}
+.th{width:46px;height:46px;border-radius:12px;object-fit:cover;background:var(--bg);flex:none;border:1px solid var(--ln)}
+.fl{display:grid;gap:12px;padding:4px 0 12px}
+.ad label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--mu)}.ad label.ck{display:flex;gap:10px;align-items:center}
+.ad input:not([type=checkbox]):not([type=file]),.ad select,.ad textarea{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;font:inherit;outline:none}
+.ad textarea{min-height:84px;resize:vertical}.ad input:focus,.ad select:focus,.ad textarea:focus{border-color:var(--red)}
+.btn.sm{padding:8px 14px;font-size:13px}.btn:disabled{opacity:.35}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.sg div{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px}.sg b{display:block;font-size:26px;letter-spacing:-.03em}.sg small{color:var(--mu)}
+.aw{display:grid;gap:14px}
+.blk{display:grid;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;margin:20px 0}
+.blk p{white-space:pre-line;color:var(--mu)}.blk iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.blk.rd{background:var(--red);border-color:var(--red);color:#fff}.blk.rd p{color:#ffffffd0}.blk.rd .btn{background:#fff;color:var(--red);border:0}
+.blk.dk2{background:var(--dk);border-color:var(--dk);color:#fff}.blk.dk2 p{color:#ffffffb8}
+@media(min-width:900px){.aw{grid-template-columns:220px 1fr;gap:24px;align-items:start}.an{flex-direction:column;position:sticky;top:84px;overflow:visible}.an .pill{text-align:left;border-radius:14px}.sg{grid-template-columns:repeat(4,1fr)}}
+
+.vs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.vc{flex:0 0 62%;max-width:250px;scroll-snap-align:start;display:grid;gap:8px;align-content:start}
+.vf{aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--ln);display:grid;place-items:center}
+.vf iframe,.vf video{width:100%;height:100%;border:0;display:block;object-fit:cover}.vf a{color:#fff;text-align:center;padding:16px;font-weight:700}
+.vc small{color:var(--mu)}
+.soc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.so{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);min-width:0}
+.so i{width:38px;height:38px;border-radius:12px;color:#fff;display:grid;place-items:center;font:800 16px Sora,sans-serif;font-style:normal;flex:none}
+.so span{display:grid;min-width:0}.so b{font-size:14px}.so small{color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:700px){.soc{grid-template-columns:repeat(4,1fr)}.vc{flex-basis:230px}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<div class="logo"><i><b></b></i>MITSUBISHI<span class="dn">Dani · Sales<br>Executive</span></div>
+<nav class="nav" id="dn"></nav>
+<button class="tg" data-a="go" data-id="fav" aria-label="Favorit"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></button><button class="tg" data-a="theme" aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+</div></header>
+<main id="app"></main>
+<div class="cmpbar" id="cb" hidden></div>
+<nav class="bn" id="bn"></nav>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="ts"></div>
+<script type="application/json" id="cfg">{}</script>
+<script>
+const IC={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',calc:'M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2',heart:'M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z',key:'M14 10a5 5 0 1 0-4 4l1 1h2v2h2v2h3v-3z',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',x:'M6 6l12 12M18 6L6 18',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',cmp:'M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const CARS=[
+{id:'xpander',n:'Xpander',t:'MPV',p:258e6,tag:'Terlaris',eng:'1.5L MIVEC',hp:'104 PS',tr:'MT / CVT',st:7,fu:'16,4 km/l',d:'MPV keluarga paling laris dengan kabin lega dan konsumsi irit.',c:[['Putih','#F4F5F7'],['Hitam','#1A1B1F'],['Merah','#B3122A'],['Abu','#7B808A']]},
+{id:'xcross',n:'Xpander Cross',t:'MPV',p:292e6,tag:'Baru',eng:'1.5L MIVEC',hp:'104 PS',tr:'MT / CVT',st:7,fu:'15,9 km/l',d:'Gaya crossover dengan ground clearance tinggi untuk segala medan.',c:[['Oranye','#D9602B'],['Putih','#F4F5F7'],['Hitam','#1A1B1F'],['Biru','#2F5D8C']]},
+{id:'pajero',n:'Pajero Sport',t:'SUV',p:549e6,tag:'Flagship',eng:'2.4L Diesel',hp:'181 PS',tr:'8AT 4x4',st:7,fu:'13,2 km/l',d:'SUV tangguh dengan Super Select 4WD-II dan kabin premium.',c:[['Hitam','#16171B'],['Putih','#F4F5F7'],['Perak','#B7BCC4'],['Cokelat','#5A4636']]},
+{id:'triton',n:'Triton',t:'Pickup',p:386e6,tag:'Tangguh',eng:'2.4L Diesel',hp:'184 PS',tr:'6MT / 6AT',st:5,fu:'12,6 km/l',d:'Pickup double cabin bertenaga besar untuk kerja dan petualangan.',c:[['Abu','#6C717B'],['Putih','#F4F5F7'],['Merah','#B3122A'],['Hijau','#3E5B4A']]},
+{id:'destinator',n:'Destinator',t:'SUV',p:395e6,tag:'Baru',eng:'1.5L Turbo',hp:'163 PS',tr:'CVT',st:7,fu:'14,5 km/l',d:'SUV 7 seater modern dengan layar besar dan fitur keselamatan lengkap.',c:[['Perak','#B7BCC4'],['Hitam','#16171B'],['Putih','#F4F5F7'],['Biru','#2F5D8C']]},
+{id:'xforce',n:'XFORCE',t:'SUV',p:380e6,tag:'Stylish',eng:'1.5L MIVEC',hp:'105 PS',tr:'CVT',st:5,fu:'16,0 km/l',d:'Compact SUV berdesain tajam untuk gaya hidup urban.',c:[['Kuning','#E0A91C'],['Putih','#F4F5F7'],['Hitam','#16171B'],['Merah','#B3122A']]},
+{id:'l300',n:'L300',t:'Niaga',p:228e6,tag:'Niaga',eng:'2.2L Diesel',hp:'76 PS',tr:'5MT',st:2,fu:'11,8 km/l',d:'Pickup niaga andalan dengan bak luas dan perawatan murah.',c:[['Putih','#F4F5F7'],['Kuning','#E0A91C'],['Hitam','#16171B']]}];
+const BODY={SUV:['M16 88V70Q16 62 26 60L60 54L96 34Q102 28 112 28H196Q208 28 216 36L238 56L272 62Q286 66 286 80V88Z','M102 52L114 36H196L214 52Z'],MPV:['M14 88V68Q14 60 24 58L66 52L92 32Q98 28 108 28H214Q226 28 232 38L246 56L276 62Q288 66 288 80V88Z','M96 50L108 35H212L230 50Z'],Pickup:['M12 88V66Q12 60 20 60H120L136 34Q142 28 152 28H196Q206 28 212 36L228 58L276 62Q288 66 288 80V88Z','M142 54L150 36H194L212 54Z'],Niaga:['M16 88V34Q16 26 26 26H200Q210 26 216 34L236 58L272 64Q286 68 286 80V88Z','M204 36L226 56H172V36Z']};
+const car=(t,c)=>{const[b,w]=BODY[t]||BODY.MPV;return `<svg class="car" viewBox="0 0 300 120"><ellipse cx="150" cy="108" rx="128" ry="6" fill="#0003"/><path d="${b}" fill="${c}"/><path d="${w}" fill="#9fc4e0" opacity=".85"/><rect x="274" y="66" width="12" height="6" rx="2" fill="#fff6c8"/><rect x="14" y="66" width="5" height="8" fill="#e4002b"/><rect x="20" y="82" width="262" height="6" fill="#0002"/><circle cx="78" cy="90" r="19" fill="#0c0d10"/><circle cx="78" cy="90" r="9" fill="#b9bec6"/><circle cx="224" cy="90" r="19" fill="#0c0d10"/><circle cx="224" cy="90" r="9" fill="#b9bec6"/></svg>`};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=s=>document.querySelector(s);
+const jt=n=>'Rp '+(n/1e6).toFixed(0).replace(/\B(?=(\d{3})+$)/g,'.')+' jt';
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const S={v:'home',q:'',ty:'Semua',so:'rec',fav:load('mf',[]),cmp:[],h:0,hc:0,bk:load('mb',[]),sim:{id:'xpander',dp:20,tn:5,l:'Semua leasing & bank'}};
+const get=id=>CARS.find(c=>c.id===id);
+const SALES={n:'Dani',w:'6281234567890'};
+const wa=t=>'https://wa.me/'+SALES.w+'?text='+encodeURIComponent(t);
+const PROV=['Aceh','Sumatera Utara','Sumatera Barat','Riau','Kepulauan Riau','Jambi','Sumatera Selatan','Bangka Belitung','Bengkulu','Lampung','DKI Jakarta','Banten','Jawa Barat','Jawa Tengah','DI Yogyakarta','Jawa Timur','Bali','Nusa Tenggara Barat','Nusa Tenggara Timur','Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara','Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara','Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Selatan','Papua Tengah','Papua Pegunungan'];
+const LSN=['Semua leasing & bank','Adira Finance','BCA Finance','ACC','Mandiri Tunas Finance','BFI Finance','MUF','WOM Finance','CIMB Niaga Auto Finance','Maybank Finance','Bank BCA','Bank Mandiri','Bank BNI','Bank BRI','Bank Permata','Bank Syariah Indonesia'];
+const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const cov=()=>`<div class="pn"><div class="row"><div class="av" style="font-size:18px">ID</div><div><h3>Melayani seluruh Indonesia</h3><small style="color:var(--mu)">Dari Sabang sampai Merauke, langsung lewat Dani</small></div></div><p style="color:var(--mu)">Pilih wilayahmu. Harga OTR berbeda tiap daerah, jadi saya hitung penawaran resmi lengkap dengan ongkos kirim unit dan pembiayaan yang tersedia di sana.</p><div class="f"><select id="sp" aria-label="Provinsi">${opt(PROV,S.prov)}</select></div><button class="btn" data-a="wp">Minta penawaran untuk wilayah saya</button></div>`;
+const sig=()=>`<div class="sig">${LINKS.some(x=>x.u)?`<div class="cp" style="justify-content:center;margin-bottom:14px">${LINKS.filter(x=>x.u).map(x=>`<a class="btn g" style="padding:8px 14px;font-size:13px" target="_blank" rel="noopener" href="${esc(su(x.u))}">${esc(x.l)}</a>`).join('')}</div>`:''}Dilayani langsung oleh<b>Dani</b>${esc(TX.role)}<a data-a="go" data-id="adm" style="display:block;margin-top:12px;font-size:11px;text-decoration:underline;cursor:pointer">Dasbor admin</a></div>`;
+/* === TEMPAT FOTO ===
+   Isi lewat Dasbor admin, atau tulis alamat foto (https://...) di sini.
+   dani = foto profil Dani, showroom = foto dealer, img di BANNERS = banner utama (ukuran 1600x800 px). */
+const IMG={dani:'',showroom:''};
+const BANNERS=[{img:'',t:'Promo Bulan Ini',s:'Tanya Dani untuk penawaran terbaru',go:'sim'},{img:'',t:'Pilih Mobil Impianmu',s:'Lihat semua tipe Mitsubishi',go:'cat'},{img:'',t:'Coba Langsung',s:'Jadwalkan test drive bersama Dani',go:'td'}];
+const ph=(src,l,c)=>`<div class="ph ${c||''}${src?'':' np'}" data-l="${l}">${src?`<img src="${esc(src)}" alt="${l}" onerror="this.parentNode.classList.add('np');this.remove()">`:''}</div>`;
+const av=()=>IMG.dani?`<div class="av" style="background:url('${esc(IMG.dani)}') center/cover"></div>`:'<div class="av">D</div>';
+const bnr=()=>`<div class="bnr" id="bnr">${BANNERS.map(b=>`<div class="bi" data-a="go" data-id="${esc(b.go)}">${ph(b.img,'Banner 1600×800')}<div class="bt"><b>${esc(b.t)}</b><small>${esc(b.s)}</small></div></div>`).join('')}</div>`;
+/* POSTER VERTIKAL (rasio 720x1147). img bisa berupa nama file di folder yang sama, mis. 'poster-xpander.jpg'. car = id mobil untuk simulasi. */
+const POSTERS=[{img:'poster-xpander.jpg',car:'xpander',t:'The New Xpander'}];
+const pst=()=>POSTERS.length?`<h2>Promo terbaru</h2><div class="sc">${POSTERS.map((p,i)=>`<div class="pt" data-a="po" data-id="${i}">${ph(p.img,'Poster 720×1150')}</div>`).join('')}</div>`:'';
+let PIN='1234',ST=['Baru','Follow-up','Test drive','SPK','Closing','Batal'];
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wnum=x=>{x=String(x).replace(/\D/g,'');return x[0]==='0'?'62'+x.slice(1):x};
+const addLead=o=>{S.ld.unshift(Object.assign({id:Date.now(),st:'Baru',nt:'',fu:''},o));save('ml',S.ld)};
+const USED=[
+{img:'',b:'Mitsubishi',n:'Mitsubishi Xpander Ultimate',y:2021,km:38000,p:215e6,tr:'CVT',wr:'Putih',bb:'Bensin',pj:'Mar 2027'},
+{img:'',b:'Mitsubishi',n:'Mitsubishi Pajero Sport Dakar',y:2019,km:62000,p:395e6,tr:'AT',wr:'Hitam',bb:'Diesel',pj:'Agu 2027'},
+{img:'',b:'Mitsubishi',n:'Mitsubishi Xpander Sport',y:2020,km:51000,p:185e6,tr:'MT',wr:'Abu-abu',bb:'Bensin',pj:'Mei 2027',sold:'Nov 2026'},
+{img:'',b:'Mitsubishi',n:'Mitsubishi Xpander Cross',y:2022,km:24000,p:255e6,tr:'CVT',wr:'Merah',bb:'Bensin',pj:'Jan 2028'},
+{img:'',b:'Mitsubishi',n:'Mitsubishi Triton GLS',y:2018,km:85000,p:260e6,tr:'MT',wr:'Putih',bb:'Diesel',pj:'Okt 2027'},
+{img:'',b:'Toyota',n:'Toyota Avanza Veloz',y:2020,km:47000,p:190e6,tr:'AT',wr:'Silver',bb:'Bensin',pj:'Jun 2027'},
+{img:'',b:'Honda',n:'Honda Brio RS',y:2019,km:55000,p:140e6,tr:'CVT',wr:'Oranye',bb:'Bensin',pj:'Sep 2027',sold:'Okt 2026'},
+{img:'',b:'Suzuki',n:'Suzuki Ertiga GX',y:2019,km:60000,p:155e6,tr:'MT',wr:'Putih',bb:'Bensin',pj:'Jul 2027'},
+{img:'',b:'Mitsubishi',n:'Mitsubishi Triton Ultimate',y:2020,km:58000,p:330e6,tr:'AT',wr:'Hitam',bb:'Diesel',pj:'Apr 2027',sold:'Sep 2026'}];
+const PR={'Semua harga':[0,1e15],'Di bawah 150 jt':[0,150e6],'150 - 250 jt':[150e6,250e6],'250 - 400 jt':[250e6,400e6],'Di atas 400 jt':[400e6,1e15]};
+S.uf={q:'',b:'Semua merek',p:'Semua harga',y:'Semua tahun',t:'Semua transmisi',s:'Semua status'};
+const umo=(u,dp,tn)=>{dp=dp||30;tn=tn||4;return u.p*(1-dp/100)*(1+(RATE.u/100)*tn)/(tn*12)};
+const km=n=>(+n||0).toLocaleString('id-ID')+' km';
+const ubd=u=>`<div style="position:relative"><i class="sd ${u.sold?'':'ok'}">${u.sold?'TERJUAL':'TERSEDIA'}</i>${ph(u.img,'Foto unit 16:9','sq')}</div>`;
+const ucard=(u,i)=>`<div class="ld ${u.sold?'sold':''}" data-a="uo" data-id="${i}" style="cursor:pointer">${ubd(u)}<span class="tt">${u.sold?'TERJUAL '+esc(String(u.sold).toUpperCase())+' · ':''}CONTOH DATA</span><b>${esc(u.n)} · ${esc(u.y)}</b><small style="color:var(--mu)">${km(u.km)} · ${esc(u.tr)} · ${esc(u.wr)}</small><div class="row"><b>${rp(u.p)}</b><small style="color:var(--red)">${u.sold?'Sudah terjual':'Cicilan ± '+jt(umo(u))+'/bln'}</small></div></div>`;
+const ulist=()=>{const f=S.uf,[a,z]=PR[f.p];const r=USED.map((u,i)=>[u,i]).filter(([u])=>(!f.q||u.n.toLowerCase().includes(f.q.toLowerCase()))&&(f.b==='Semua merek'||u.b===f.b)&&u.p>=a&&u.p<=z&&(f.y==='Semua tahun'||u.y>=+f.y)&&(f.t==='Semua transmisi'||u.tr===f.t)&&(f.s==='Semua status'||(f.s==='Terjual')===!!u.sold)).sort((x,y)=>!!x[0].sold-!!y[0].sold);return r.length?r.map(([u,i])=>ucard(u,i)).join(''):'<div class="empty">Tidak ada unit yang cocok. Coba ubah filter.</div>'};
+function ucalc(){if(!$('#uo'))return;const u=USED[S.ui],dp=+$('#udp').value,tn=+$('#utn').value;$('#uo').textContent=rp(umo(u,dp,tn))+' / bulan';$('#uu').textContent='DP '+rp(u.p*dp/100)}
+function udet(i){S.ui=i;const u=USED[i],last=Math.floor(u.km/10000)*10000;sheet(`<button class="x" data-a="close" aria-label="Tutup">${ic('x')}</button>${ubd(u)}<h1 style="font-size:24px;margin:12px 0 2px">${esc(u.n)}</h1><span class="tt">${u.sold?'TERJUAL '+esc(String(u.sold).toUpperCase())+' · ':''}CONTOH DATA</span><div class="big" style="font-size:28px">${rp(u.p)}</div>
+<div class="sp2">${[['Tahun',u.y],['Kilometer',km(u.km)],['Transmisi',u.tr],['Bahan bakar',u.bb],['Warna',u.wr],['Pajak s.d.',u.pj]].map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('')}</div>
+<h3 style="margin:16px 0 6px">Riwayat servis</h3>${[0,1,2].filter(k=>last-k*10000>0).map(k=>`<div class="bk"><div>Servis berkala ${km(last-k*10000)}</div><small style="color:var(--mu)">Bengkel resmi</small></div>`).join('')}
+<h3 style="margin:16px 0 6px">Hasil inspeksi</h3><div class="cp">${['Mesin','Transmisi','Kaki-kaki','Kelistrikan','Bodi & cat','Interior','Surat lengkap'].map(x=>`<span>✓ ${x}</span>`).join('')}</div>
+${u.sold?`<div class="qt" style="margin:16px 0 12px">Unit ini sudah terjual pada ${esc(u.sold)}. Dani bisa carikan unit serupa dari stok dan jaringan tukar tambah.</div><button class="btn" style="width:100%" data-a="ub" data-id="${i}">Cari unit serupa</button>`:`<h3 style="margin:16px 0 6px">Simulasi cicilan</h3><div class="f"><label>Uang muka<select id="udp"><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option></select></label><label>Tenor<select id="utn">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===4?'selected':''}>${n} tahun</option>`).join('')}</select></label></div><div class="qt" style="margin:12px 0"><b id="uo" style="font-size:20px"></b><br><small id="uu" style="color:var(--mu)"></small><br><small style="color:var(--mu)">Estimasi bunga flat ${RATE.u}% per tahun. Final mengikuti leasing.</small></div>
+<button class="btn" style="width:100%" data-a="ub" data-id="${i}">Tanya unit ini ke Dani</button>`}`);ucalc()}
+
+const TESTI=[{n:'Bapak A, Surabaya',u:'Xpander',t:'Penjelasan cicilannya jelas dan prosesnya cepat sampai serah terima.'},{n:'Ibu B, Sidoarjo',u:'Pajero Sport',t:'Dibantu dari test drive sampai pengurusan leasing, tidak ribet.'},{n:'Bapak C, Gresik',u:'Xforce',t:'Responnya cepat di WhatsApp, semua pertanyaan dijawab.'}];
+let ADDR='Jl. Raya Lidah Wetan No.30A, Wiyung, Kec. Lakarsantri, Surabaya, Jawa Timur 60213';
+S.prov=load('mp','Jawa Timur');S.ld=load('ml',[]);S.ok=0;
+const TB=[['Toyota Avanza',190],['Toyota Innova',290],['Daihatsu Xenia',165],['Honda Brio',165],['Honda Mobilio',215],['Suzuki Ertiga',200],['Mitsubishi Xpander (lama)',250],['SUV/MPV lainnya',220]];
+const T={on:false,b:0,y:2018,km:60,k:0};
+const tv=()=>{if(!T.on)return 0;const a=Math.max(0,new Date().getFullYear()-T.y);return Math.round(TB[T.b][1]*Math.pow(.9,a)*(1-T.km*.001)*[1,.92,.8][T.k])*1e6};
+const mo=n=>{const c=get(S.sim.id),pk=Math.max(0,c.p*(1-S.sim.dp/100)-tv());return pk*(1+(RATE.n/100)*n)/(n*12)};
+const qtext=()=>{const q=S.ql,c=q.c,d=new Date(Date.now()+6048e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});return ['PENAWARAN MITSUBISHI · DANI',c.n,'Harga OTR: '+rp(c.p),'Uang muka ('+S.sim.dp+'%): '+rp(q.dp)].concat(q.tr?['Tukar tambah: '+rp(q.tr)]:[],['Cicilan '+S.sim.tn+' tahun: '+rp(q.mo)+'/bulan','Pembiayaan: '+S.sim.l,'Wilayah: '+S.prov,'Berlaku s.d. '+d,'','Sales: Dani, Sales Executive Mitsubishi','WA: +'+SALES.w,'Showroom: '+ADDR]).join('\n')};
+function qcv(){const q=S.ql,c=q.c,W=720,H=940,k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),T=(s,x,y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.fillText(s,x,y)};
+g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#15171C';g.fillRect(0,0,W,210);g.fillStyle='#E4002B';g.beginPath();g.moveTo(480,0);g.lineTo(W,0);g.lineTo(W,210);g.lineTo(410,210);g.fill();
+T('PENAWARAN MITSUBISHI',40,64,'700 20px sans-serif','#fff');T(c.n,40,136,'800 58px sans-serif','#fff');T('Dani · Sales Executive Mitsubishi',40,180,'600 20px sans-serif','#ffffffcc');
+let y=268;const L=(a,b,w)=>{T(a,40,y,'500 23px sans-serif','#6A707B');T(b,W-40,y,(w?'800':'600')+' 26px sans-serif','#14161A','right');y+=50};
+L('Harga OTR',rp(c.p),1);L('Uang muka '+S.sim.dp+'%',rp(q.dp));if(q.tr)L('Tukar tambah',rp(q.tr));
+y+=14;T('CICILAN PER BULAN',40,y,'800 20px sans-serif','#E4002B');y+=16;g.fillStyle='#DFE2E7';g.fillRect(40,y,W-80,2);y+=40;
+[1,3,4,5,7].forEach(n=>{const on=n===S.sim.tn;if(on){g.fillStyle='#FDE7EB';g.fillRect(30,y-30,W-60,44)}T(n+' tahun',46,y,'600 23px sans-serif','#14161A');T(rp(mo(n)),W-46,y,'800 25px sans-serif',on?'#E4002B':'#14161A','right');y+=46});
+y=H-170;g.fillStyle='#DFE2E7';g.fillRect(40,y-34,W-80,2);
+T('Pembiayaan: '+S.sim.l+' · Wilayah: '+S.prov,40,y,'500 18px sans-serif','#6A707B');T('Berlaku s.d. '+new Date(Date.now()+6048e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),40,y+30,'500 18px sans-serif','#6A707B');
+T('Hubungi Dani: +'+SALES.w,40,y+80,'800 26px sans-serif','#14161A');T(ADDR.length>60?ADDR.slice(0,58)+'…':ADDR,40,y+112,'500 17px sans-serif','#6A707B');return k}
+function shareQ(){qcv().toBlob(async b=>{const f=new File([b],'Penawaran-Dani-Mitsubishi.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Penawaran dari Dani, Sales Executive Mitsubishi'});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();toast('Gambar penawaran tersimpan')})}
+function quote(){sheet(`<button class="x" data-a="close" aria-label="Tutup">${ic('x')}</button><h2 style="margin-top:6px">Penawaran dari Dani</h2><img class="qi" alt="Penawaran" src="${qcv().toDataURL()}"><button class="btn" style="width:100%;margin-bottom:10px" data-a="qi">Bagikan sebagai gambar</button><div class="row ctc"><a class="btn g" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(qtext())}">Kirim teks WA</a><button class="btn g" style="flex:1" data-a="cp">Salin teks</button></div>`)}
+function copyQ(){try{navigator.clipboard.writeText(qtext()).then(()=>toast('Teks penawaran tersalin'),()=>toast('Gagal menyalin, salin manual'))}catch(e){toast('Gagal menyalin, salin manual')}}
+const TABS=[['home','Beranda','home'],['cat','Katalog','grid'],['sim','Simulasi','calc'],['td','Test Drive','key'],['sh','Showroom','pin']];
+function card(c){const f=S.fav.includes(c.id),m=S.cmp.includes(c.id);return `<div class="card" data-a="open" data-id="${esc(c.id)}"><span class="tag">${esc(c.tag)}</span><button class="hb ${f?'on':''}" data-a="fav" data-id="${esc(c.id)}" aria-label="Favorit">${ic('heart')}</button><div class="im">${carx(c,0)}</div><div class="bd"><h3>${esc(c.n)}</h3><div class="sp"><span>${esc(c.t)}</span><span>${esc(c.eng)}</span><span>${esc(c.st)} kursi</span></div><div class="row" style="justify-content:space-between"><div><small style="color:var(--mu)">Mulai dari</small><div class="price">${jt(c.p)}</div></div><button class="cb ${m?'on':''}" data-a="cmp" data-id="${esc(c.id)}">${ic('cmp')}${m?'Dipilih':'Bandingkan'}</button></div></div></div>`}
+function list(){let a=CARS.filter(c=>(S.ty==='Semua'||c.t===S.ty)&&c.n.toLowerCase().includes(S.q.toLowerCase()));if(S.so==='lo')a.sort((x,y)=>x.p-y.p);if(S.so==='hi')a.sort((x,y)=>y.p-x.p);return a.length?a.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3>Mobil tidak ditemukan</h3>Coba kata kunci lain atau pilih tipe Semua.</div>`}
+const pills=()=>['Semua','MPV','SUV','Pickup','Niaga'].map(t=>`<button class="pill ${S.ty===t?'on':''}" data-a="ty" data-id="${t}">${t}</button>`).join('');
+const V={
+home(){const c=CARS[S.h]||CARS[0],col=c.c[S.hc]||c.c[0];return `${bnr()}${blk('Beranda atas')}<section class="hero" id="hero"><div class="row"><small style="font-weight:600;opacity:.8">${esc(c.tag)} · ${esc(c.t)}</small><div class="hn"><button data-a="hn" data-id="-1" aria-label="Sebelumnya">${ic('l')}</button><button data-a="hn" data-id="1" aria-label="Berikutnya">${ic('r')}</button></div></div><h1>${esc(c.n)}</h1><p>${esc(c.d)}</p><div class="price">${jt(c.p)}</div>${carx(c,S.hc)}<div class="row">${c.c.map((x,i)=>`<button class="chip ${i===S.hc?'on':''}" style="background:${esc(x[1])}" data-a="hc" data-id="${i}" aria-label="${esc(x[0])}"></button>`).join('')}<span style="font-size:12.5px;opacity:.8">${esc(col[0])}</span></div><div class="row"><button class="btn" data-a="open" data-id="${esc(c.id)}">Lihat detail</button><button class="btn g" data-a="tdc" data-id="${esc(c.id)}">Test drive</button></div></section>
+<h2>Promo bulan ini</h2><div class="sc">${PROMOS.map(p=>`<div class="promo" style="background:${esc(p.c)}"><small>${esc(p.a)}</small><b>${esc(p.b)}</b><small>${esc(p.d)}</small></div>`).join('')}</div>
+${vids('Beranda')}${soc()}<section class="me" style="margin:28px 0 0"><div class="row">${av()}<div><h3>${esc(TX.title)}</h3><small style="color:var(--mu)">${esc(TX.role)}</small></div></div><p style="color:var(--mu)">${esc(TX.tag)}</p><div class="cp"><span>Dealer resmi Mitsubishi</span><span>Melayani seluruh Indonesia</span><span>Semua leasing &amp; bank</span></div><div class="row ctc"><a class="btn" target="_blank" rel="noopener" href="${wa('Halo Kak Dani, saya mau konsultasi Mitsubishi.')}">Chat Dani</a><button class="btn g" data-a="go" data-id="td">Jadwalkan test drive</button></div></section>
+<h2>Kata konsumen</h2><div class="sc">${TESTI.map(t=>`<div class="ld"><span class="tt">CONTOH TESTIMONI</span><p style="margin:0">${esc(t.t)}</p><small style="color:var(--mu)">${esc(t.n)} · ${esc(t.u)}</small></div>`).join('')}</div>
+<h2>Mitra pembiayaan</h2><div class="lg">${LSN.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}<span style="color:var(--red)">+ puluhan lainnya</span></div><small style="color:var(--mu);display:block;margin:8px 0 0">Semua leasing dan bank pembiayaan bisa diproses. Persetujuan dan bunga akhir mengikuti masing-masing mitra.</small>
+<h2>Cari berdasarkan tipe</h2><div class="pills">${['MPV','SUV','Pickup','Niaga'].map(t=>`<button class="pill" data-a="goty" data-id="${t}">${t}</button>`).join('')}</div>
+${pst()}<h2>Terlaris <a data-a="go" data-id="cat">Lihat semua</a></h2><div class="grid">${CARS.slice(0,3).map(card).join('')}</div><h2>Wilayah layanan</h2>${cov()}${blk('Beranda bawah')}`},
+used(){const f=S.uf,o=['Semua merek',...new Set(USED.map(u=>u.b))],ys=['Semua tahun','2022','2021','2020','2019'];return `<h2 style="margin-top:6px">Mobil Bekas Pilihan <a data-a="go" data-id="cat">Mobil baru</a></h2><small style="color:var(--mu)">Unit hasil tukar tambah. Ketuk unit untuk detail, riwayat servis, dan simulasi cicilan.</small><div class="srch" style="margin-top:12px"><input id="uq" placeholder="Cari mobil bekas..." value="${esc(f.q)}"></div><div class="srch"><select id="ub">${opt(o,f.b)}</select><select id="up">${opt(Object.keys(PR),f.p)}</select></div><div class="srch"><select id="uy">${opt(ys,f.y)}</select><select id="ut">${opt(['Semua transmisi','MT','AT','CVT'],f.t)}</select></div><div class="srch"><select id="us">${opt(['Semua status','Tersedia','Terjual'],f.s)}</select></div><small style="color:var(--mu)">${USED.filter(u=>!u.sold).length} unit tersedia · ${USED.filter(u=>u.sold).length} unit terjual</small><div class="grid" id="ul">${ulist()}</div>`},
+crm(){if(!S.ok)return `<h2 style="margin-top:6px">Dasbor sales</h2><form class="pn f" id="pf"><label>PIN<input name="p" type="password" inputmode="numeric" required></label><button class="btn">Masuk</button><small style="color:var(--mu)">Khusus Dani. Data lead tersimpan di perangkat ini saja.</small></form>`;
+const n=x=>S.ld.filter(l=>l.st===x).length,td=new Date().toISOString().slice(0,10);
+return `<h2 style="margin-top:6px">Lead saya <a data-a="go" data-id="adm">Kelola konten</a></h2><div class="pills">${ST.map(x=>`<span class="pill">${x} · ${n(x)}</span>`).join('')}</div><form class="pn f" id="lf"><label>Nama<input name="n" required></label><label>No. WhatsApp<input name="w" required inputmode="tel"></label><label>Mobil<select name="c">${CARS.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('')}</select></label><button class="btn">Tambah lead</button></form><div style="display:grid;gap:10px;margin-top:14px">${S.ld.length?S.ld.map(l=>`<div class="ld ${l.fu&&l.fu<=td&&l.st!=='Closing'&&l.st!=='Batal'?'od':''}"><b>${esc(l.n)}</b><small style="color:var(--mu)">${get(l.c)?esc(get(l.c).n):''} · ${esc(l.src||'')}${l.fu&&l.fu<=td?' · <span class="tt">WAKTUNYA FOLLOW-UP</span>':''}</small><select data-l="st" data-id="${l.id}">${opt(ST,l.st)}</select><input type="date" data-l="fu" data-id="${l.id}" value="${esc(l.fu)}" aria-label="Tanggal follow-up"><input data-l="nt" data-id="${l.id}" placeholder="Catatan" value="${esc(l.nt)}"><div class="row ctc"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wnum(l.w)}?text=${encodeURIComponent('Halo Kak '+l.n+', saya Dani dari Mitsubishi Surabaya. Mau menindaklanjuti ketertarikan Kakak.')}">WhatsApp</a><button class="btn g" data-a="ld" data-id="${l.id}">Hapus</button></div></div>`).join(''):'<div class="empty" style="padding:24px 0">Belum ada lead. Test drive yang masuk di perangkat ini otomatis tercatat.</div>'}</div>`},
+cat(){return `<h2 style="margin-top:6px">Katalog Mitsubishi</h2><div class="srch"><input id="q" placeholder="Cari model..." value="${esc(S.q)}"><select id="so"><option value="rec">Rekomendasi</option><option value="lo" ${S.so==='lo'?'selected':''}>Harga terendah</option><option value="hi" ${S.so==='hi'?'selected':''}>Harga tertinggi</option></select></div><div class="pills" id="pl">${pills()}</div><div class="grid" id="gr" style="margin-top:10px">${list()}</div>${vids('Katalog')}${blk('Katalog')}<h2>Mobil bekas pilihan <a data-a="go" data-id="used">Lihat semua</a></h2><div class="grid">${USED.map((u,i)=>[u,i]).filter(x=>!x[0].sold).slice(0,3).map(x=>ucard(x[0],x[1])).join('')}</div>`},
+sim(){const o=CARS.map(c=>`<option value="${esc(c.id)}" ${c.id===S.sim.id?'selected':''}>${esc(c.n)} · ${jt(c.p)}</option>`).join('');return `<h2 style="margin-top:6px">Simulasi kredit</h2><div class="two"><div class="pn f"><label>Pilih mobil<select id="sc">${o}</select></label><label><span>Uang muka: <b id="dv"></b></span><input type="range" id="sd" min="10" max="50" step="5" value="${S.sim.dp}"></label><label>Tenor<div class="pills" id="tn">${[1,3,4,5,7].map(n=>`<button class="pill ${S.sim.tn===n?'on':''}" data-a="tn" data-id="${n}">${n} th</button>`).join('')}</div></label><label>Pembiayaan<select id="sl">${opt(LSN,S.sim.l)}</select></label><label>Wilayah<select id="sp">${opt(PROV,S.prov)}</select></label><div class="ck"><input type="checkbox" id="tk" ${T.on?'checked':''}><label for="tk" style="font-size:14px">Tukar tambah mobil lama</label></div><div class="f" id="tf" style="display:${T.on?'grid':'none'}"><label>Mobil lama<select id="tb">${TB.map((x,i)=>`<option value="${i}" ${i===T.b?'selected':''}>${x[0]}</option>`).join('')}</select></label><label>Tahun<select id="tyr">${[...Array(14)].map((_,i)=>new Date().getFullYear()-1-i).map(y=>`<option ${y===T.y?'selected':''}>${y}</option>`).join('')}</select></label><label><span>Kilometer: <b id="kv">${T.km} rb km</b></span><input type="range" id="tkm" min="0" max="200" step="10" value="${T.km}"></label><label>Kondisi<select id="tc">${['Sangat baik','Cukup baik','Perlu perbaikan'].map((x,i)=>`<option value="${i}" ${i===T.k?'selected':''}>${x}</option>`).join('')}</select></label><div>Estimasi nilai: <b id="te"></b></div></div><small style="color:var(--mu)">Bunga flat ${String(RATE.n).replace('.',',')}% per tahun (estimasi). Bunga akhir mengikuti leasing yang disetujui.</small></div><div class="pn"><div><small style="color:var(--mu)">Cicilan per bulan</small><div class="big" id="mo"></div></div><div class="bar"><i id="br"></i></div><div class="spec" style="grid-template-columns:1fr 1fr;margin:0"><div><small>DP + tukar tambah</small><b id="r1"></b></div><div><small>Pokok pinjaman</small><b id="r2"></b></div><div><small>Total bunga</small><b id="r3"></b></div><div><small>Total bayar</small><b id="r4"></b></div></div><button class="btn" data-a="qt">Buat penawaran</button><button class="btn g" data-a="tdc" data-id="${esc(S.sim.id)}">Ajukan test drive</button></div></div>${blk('Simulasi')}`},
+fav(){const a=S.fav.map(get).filter(Boolean);return `<h2 style="margin-top:6px">Favorit saya</h2>`+(a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<div class="empty"><h3>Belum ada favorit</h3>Ketuk ikon hati pada mobil untuk menyimpannya di sini.<br><br><button class="btn" data-a="go" data-id="cat">Jelajahi katalog</button></div>`)},
+sh(){const m=encodeURIComponent(ADDR),wa2=wa('Halo Kak Dani, saya mau tanya mobil Mitsubishi dan tukar tambah.');return `<h2 style="margin-top:6px">Showroom Surabaya</h2>${ph(IMG.showroom,'Foto showroom 16:9','sq')}<div style="height:14px"></div><div class="two"><div><div class="map" id="mpv"><svg viewBox="0 0 400 250" role="img" aria-label="Peta lokasi showroom"><rect class="l" width="400" height="250"/><rect class="g" x="20" y="150" width="100" height="70" rx="14"/><rect class="b" x="20" y="20" width="105" height="75" rx="8"/><rect class="b" x="155" y="20" width="85" height="75" rx="8"/><rect class="b" x="265" y="20" width="115" height="75" rx="8"/><rect class="b" x="150" y="150" width="90" height="70" rx="8"/><rect class="b" x="265" y="150" width="115" height="70" rx="8"/><path class="r" stroke-width="18" d="M0 120H400"/><path class="r" stroke-width="10" d="M140 0V250M252 0V250"/><path class="r" stroke-width="7" d="M0 236Q200 210 400 240"/><text class="t" x="22" y="124">Jl. Raya Lidah Wetan</text><text class="t" x="300" y="124">Wiyung</text><rect x="110" y="50" width="190" height="22" rx="11" fill="#14161A"/><text x="205" y="65" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Sora,sans-serif">Showroom Dani · Lidah Wetan</text><g transform="translate(205 121)"><path d="M0 0C-14-14-14-34 0-34S14-14 0 0z" fill="#E4002B"/><circle cy="-22" r="5" fill="#fff"/></g></svg></div><div class="pn" style="margin-top:12px"><div><b>Mitsubishi Surabaya Lidah Wetan</b><br><span style="color:var(--mu)">${esc(ADDR)}</span></div><div class="sp"><span>${esc(TX.h1)}</span><span>${esc(TX.h2)}</span></div><div class="row ctc"><a class="btn" style="flex:1" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${m}">Rute ke sini</a><a class="btn g" style="flex:1" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${m}">Buka di Google Maps</a></div><button class="btn g" data-a="mi">Tampilkan peta interaktif</button></div></div><div class="pn" style="align-content:start"><div class="row">${av()}<div><h3>${esc(SALES.n)}</h3><small style="color:var(--mu)">Sales Executive Mitsubishi · Spesialis tukar tambah</small></div></div><p style="color:var(--mu)">Konsultasi gratis: simulasi kredit, taksiran mobil lama, dan jadwal test drive. Balasan biasanya di hari yang sama.</p><div class="row ctc" style="display:grid"><a class="btn" target="_blank" rel="noopener" href="${wa2}">Chat Dani via WhatsApp</a><button class="btn g" data-a="go" data-id="td">Jadwalkan test drive</button><button class="btn g" data-a="go" data-id="sim">Hitung cicilan + tukar tambah</button></div></div></div>${vids('Showroom')}${blk('Showroom')}<h2>Booking servis</h2><div class="pn f"><label>Jenis servis<select id="svj"><option>Servis berkala</option><option>Ganti oli</option><option>Ada keluhan</option></select></label><label>Mobil dan nomor polisi<input id="svn" placeholder="Xpander, L 1234 AB"></label><label>Tanggal diinginkan<input id="svt" type="date"></label><button class="btn" data-a="sv">Kirim booking ke Dani</button></div><h2>Wilayah layanan</h2>${cov()}`},
+td(){const o=CARS.map(c=>`<option value="${esc(c.id)}" ${c.id===S.tdc?'selected':''}>${esc(c.n)}</option>`).join('');return `<h2 style="margin-top:6px">Jadwalkan test drive</h2><div class="two"><form class="pn f" id="fm"><label>Nama<input name="n" required placeholder="Nama lengkap"></label><label>No. WhatsApp<input name="w" required inputmode="tel" placeholder="08xxxxxxxxxx"></label><label>Mobil<select name="c">${o}</select></label><label>Dealer<select name="d"><option>Surabaya Lidah Wetan</option></select></label><label>Tanggal<input name="t" type="date" required min="${new Date().toISOString().slice(0,10)}"></label><button class="btn">Pesan jadwal</button></form><div class="pn"><h3>Jadwal saya</h3>${S.bk.length?S.bk.map(b=>`<div class="bk"><div><b>${esc((get(b.c)||{n:'(unit dihapus)'}).n)}</b><br><small style="color:var(--mu)">${esc(b.d)}</small></div><div style="text-align:right">${esc(b.t)}<br><small style="color:var(--red)">Menunggu konfirmasi</small></div></div>`).join(''):'<div class="empty" style="padding:24px 0">Belum ada jadwal.</div>'}</div></div>`}};
+function render(){const k=V[S.v]?S.v:'home';S.v=k;$('#app').innerHTML=V[k]()+sig();const t=TABS.map(([id,l,i])=>`<button class="${k===id?'on':''}" data-a="go" data-id="${id}">${ic(i)}${l}${id==='fav'&&S.fav.length?`<em>${S.fav.length}</em>`:''}</button>`).join('');$('#bn').innerHTML=t;$('#dn').innerHTML=TABS.map(([id,l])=>`<button class="${k===id?'on':''}" data-a="go" data-id="${id}">${l}</button>`).join('');cbar();if(k==='sim')calc();if(k==='td'&&S.tdc){delete S.tdc}}
+function cbar(){const b=$('#cb');b.hidden=!S.cmp.length;b.innerHTML=`<span>${S.cmp.length} mobil dipilih${S.cmp.length<2?' · pilih 1 lagi':''}</span><button class="btn" data-a="cs" ${S.cmp.length<2?'disabled style="opacity:.4"':''}>Bandingkan</button><button data-a="cc" aria-label="Hapus">${ic('x')}</button>`}
+function calc(){const c=get(S.sim.id),dp=c.p*S.sim.dp/100,tr=tv(),pk=Math.max(0,c.p-dp-tr),bg=pk*(RATE.n/100)*S.sim.tn,tot=pk+bg;$('#dv').textContent=S.sim.dp+'% ('+rp(dp)+')';S.ql={c,dp,tr,mo:tot/(S.sim.tn*12)};{const te=$('#te');if(te)te.textContent=rp(tr)+' (perkiraan, belum inspeksi)'}$('#mo').textContent=rp(tot/(S.sim.tn*12));$('#br').style.width=S.sim.dp+'%';$('#r1').textContent=rp(dp+tr);$('#r2').textContent=rp(pk);$('#r3').textContent=rp(bg);$('#r4').textContent=rp(dp+tr+tot)}
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)}
+function sheet(h){$('#sh').innerHTML=h;$('#ov').classList.add('on')}
+function closeSh(){$('#ov').classList.remove('on')}
+function detail(id,ci=0){const c=get(id);if(!c)return;const f=S.fav.includes(id);sheet(`<button class="x" data-a="close" aria-label="Tutup">${ic('x')}</button><h1 style="font-size:26px">${esc(c.n)}</h1><small style="color:var(--mu)">${esc(c.t)} · ${esc(c.tag)}</small><div class="dk" id="dv2">${carx(c,ci)}<div class="row">${c.c.map((x,i)=>`<button class="chip ${i===ci?'on':''}" style="background:${esc(x[1])}" data-a="dc" data-id="${esc(id)}" data-i="${i}" aria-label="${esc(x[0])}"></button>`).join('')}<span style="color:#fff;font-size:12.5px">${esc(c.c[ci][0])}</span></div></div><p style="margin-top:14px;color:var(--mu)">${esc(c.d)}</p><div class="spec"><div><small>Mesin</small><b>${esc(c.eng)}</b></div><div><small>Tenaga</small><b>${esc(c.hp)}</b></div><div><small>Transmisi</small><b>${esc(c.tr)}</b></div><div><small>Kapasitas</small><b>${esc(c.st)} kursi</b></div></div><div class="row" style="justify-content:space-between;margin-bottom:12px"><div><small style="color:var(--mu)">Harga OTR Jakarta</small><div class="price" style="font-size:24px">${jt(c.p)}</div></div><button class="cb ${f?'on':''}" data-a="fav" data-id="${esc(id)}" data-r="d">${ic('heart')}${f?'Tersimpan':'Simpan'}</button></div><div class="row"><button class="btn" style="flex:1" data-a="simc" data-id="${esc(id)}">Hitung cicilan</button><button class="btn g" style="flex:1" data-a="tdc" data-id="${esc(id)}">Test drive</button></div><a class="btn g ctc" style="display:block;margin-top:10px" target="_blank" rel="noopener" href="${wa('Halo Kak Dani, saya tertarik dengan Mitsubishi '+c.n+' (wilayah '+S.prov+')')}">Chat sales via WhatsApp</a>`)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+if(a==='open'&&!e.target.closest('.hb,.cb'))return detail(id);
+if(a==='go'){closeSh();S.v=id;render();scrollTo(0,0)}
+else if(a==='goty'){S.ty=id;S.v='cat';render();scrollTo(0,0)}
+else if(a==='fav'){e.stopPropagation();const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save('mf',S.fav);toast(i<0?'Ditambahkan ke favorit':'Dihapus dari favorit');if(t.dataset.r==='d'){detail(id)}render()}
+else if(a==='cmp'){e.stopPropagation();const i=S.cmp.indexOf(id);if(i>=0)S.cmp.splice(i,1);else if(S.cmp.length<2)S.cmp.push(id);else{toast('Maksimal 2 mobil');return}const g=$('#gr');if(g)g.innerHTML=list();else render();cbar()}
+else if(a==='cc'){S.cmp=[];render()}
+else if(a==='cs'){const[x,y]=S.cmp.map(get),r=(l,f)=>`<tr><td>${l}</td><td>${esc(f(x))}</td><td>${esc(f(y))}</td></tr>`;sheet(`<button class="x" data-a="close">${ic('x')}</button><h2 style="margin-top:6px">Bandingkan</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${carx(x,0)}${carx(y,0)}</div><table><tr><th></th><th>${esc(x.n)}</th><th>${esc(y.n)}</th></tr>${r('Harga',c=>jt(c.p))}${r('Mesin',c=>c.eng)}${r('Tenaga',c=>c.hp)}${r('Transmisi',c=>c.tr)}${r('Kursi',c=>c.st)}${r('Konsumsi',c=>c.fu)}</table>`)}
+else if(a==='ty'){S.ty=id;$('#pl').innerHTML=pills();$('#gr').innerHTML=list()}
+else if(a==='hn'){S.h=(S.h+ +id+CARS.length)%CARS.length;S.hc=0;render()}
+else if(a==='hc'){S.hc=+id;render()}
+else if(a==='dc'){detail(id,+t.dataset.i)}
+else if(a==='tn'){S.sim.tn=+id;document.querySelectorAll('#tn .pill').forEach(p=>p.classList.toggle('on',p.dataset.id==id));calc()}
+else if(a==='simc'){S.sim.id=id;closeSh();S.v='sim';render();scrollTo(0,0)}
+else if(a==='tdc'){S.tdc=id;closeSh();S.v='td';render();scrollTo(0,0)}
+else if(a==='qi')shareQ();else if(a==='uo')udet(+id);else if(a==='po'){const p=POSTERS[+id];sheet(`<button class="x" data-a="close" aria-label="Tutup">${ic('x')}</button>${p.img?`<img class="qi" style="margin-top:14px" alt="${esc(p.t)}" src="${esc(p.img)}">`:`<h2 style="margin-top:6px">${esc(p.t)}</h2>`}<div class="row ctc"><button class="btn" style="flex:1" data-a="ps" data-id="${id}">Hitung simulasi</button><a class="btn g" style="flex:1" target="_blank" rel="noopener" href="${wa('Halo Kak Dani, saya tertarik promo '+p.t+'. Boleh minta penawarannya?')}">Chat Dani</a></div>`)}else if(a==='ps'){const p=POSTERS[+id];closeSh();if(get(p.car))S.sim.id=p.car;S.v='sim';render();scrollTo(0,0)}else if(a==='ld'){S.ld=S.ld.filter(x=>String(x.id)!==id);save('ml',S.ld);render()}else if(a==='ub'){const u=USED[id];open(wa(u.sold?'Halo Kak Dani, saya mencari unit bekas serupa dengan '+u.n+' '+u.y+'. Ada stok?':'Halo Kak Dani, saya tertarik unit bekas '+u.n+' '+u.y+' ('+km(u.km)+'). Masih tersedia?'),'_blank')}else if(a==='sv'){const v=x=>$('#'+x).value;if(!v('svn')){toast('Isi mobil dan nomor polisi');return}open(wa('Halo Kak Dani, saya mau booking servis.\nJenis: '+v('svj')+'\nMobil: '+v('svn')+'\nTanggal: '+(v('svt')||'fleksibel')),'_blank')}else if(a==='wp')open(wa('Halo Kak Dani, saya di wilayah '+S.prov+'. Mohon penawaran Mitsubishi untuk daerah saya.'),'_blank');else if(a==='mi'){$('#mpv').innerHTML='<iframe title="Peta" style="border:0;width:100%;height:300px;display:block" loading="lazy" src="https://maps.google.com/maps?q='+encodeURIComponent(ADDR)+'&output=embed"></iframe>';t.remove()}else if(a==='qt')quote();else if(a==='cp')copyQ();else if(a==='close')closeSh();
+else if(a==='theme'){const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark';r.dataset.theme=d?'light':'dark'}});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSh()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q'){S.q=e.target.value;$('#gr').innerHTML=list()}else if(i==='so'){S.so=e.target.value;$('#gr').innerHTML=list()}else if(i==='sl'){S.sim.l=e.target.value}else if(i==='sp'){S.prov=e.target.value;save('mp',S.prov)}else if(i==='sc'){S.sim.id=e.target.value;calc()}else if(i==='sd'){S.sim.dp=+e.target.value;calc()}else if(i==='tk'){T.on=e.target.checked;$('#tf').style.display=T.on?'grid':'none';calc()}else if(i==='tb'){T.b=+e.target.value;calc()}else if(i==='tyr'){T.y=+e.target.value;calc()}else if(i==='tkm'){T.km=+e.target.value;$('#kv').textContent=T.km+' rb km';calc()}else if(i==='tc'){T.k=+e.target.value;calc()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+if(e.target.id==='pf'){if(f.p===PIN){S.ok=1;render()}else toast('PIN salah');return}
+if(e.target.id==='lf'){addLead({n:f.n,w:f.w,c:f.c,src:'Manual'});toast('Lead ditambahkan');render();return}
+if(e.target.id!=='fm')return;
+addLead({n:f.n,w:f.w,c:f.c,src:'Test drive',st:'Test drive',fu:f.t});S.bk.unshift({c:f.c,d:f.d,t:new Date(f.t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})});save('mb',S.bk);toast('Jadwal test drive tersimpan');
+const cn=(get(f.c)||{n:f.c}).n;open(wa('Halo Kak Dani, saya mau test drive.\nNama: '+f.n+'\nWA: '+f.w+'\nMobil: '+cn+'\nDealer: '+f.d+'\nTanggal: '+f.t),'_blank');render()});
+document.addEventListener('input',e=>{const k={uq:'q',ub:'b',up:'p',uy:'y',ut:'t',us:'s'}[e.target.id];if(k){S.uf[k]=e.target.value;$('#ul').innerHTML=ulist()}if(e.target.id==='udp'||e.target.id==='utn')ucalc()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(!d.l)return;const l=S.ld.find(x=>String(x.id)===d.id);if(!l)return;l[d.l]=e.target.value;save('ml',S.ld);if(d.l!=='nt')render()});
+setInterval(()=>{const b=$('#bnr');if(!b||S.v!=='home')return;const w=b.clientWidth+10;b.scrollTo({left:b.scrollLeft+w>=b.scrollWidth-5?0:b.scrollLeft+w,behavior:'smooth'})},5000);
+let sx=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#hero'))sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(!e.target.closest('#hero')||!sx)return;const d=e.changedTouches[0].clientX-sx;sx=0;if(Math.abs(d)>50){S.h=(S.h+(d<0?1:-1)+CARS.length)%CARS.length;S.hc=0;render()}});
+
+/* ===== KONTEN & ADMIN ===== */
+const VID=[],BLK=[],RATE={n:5.5,u:8};
+const YT=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
+const su=u=>/^(https?:|tel:|mailto:|#|\/)/i.test(u)?u:'#';
+const blk=pl=>BLK.filter(b=>b.on!==false&&b.pl===pl&&(b.h||b.b||b.img||b.vid||b.u)).map(b=>{const y=YT(b.vid);return `<section class="blk ${b.st==='Merah'?'rd':b.st==='Gelap'?'dk2':''}">${b.img?`<img src="${esc(b.img)}" alt="${esc(b.h)}" style="width:100%;border-radius:14px;display:block">`:''}${y?`<iframe title="Video" loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/${y}"></iframe>`:''}${b.h?`<h3>${esc(b.h)}</h3>`:''}${b.b?`<p>${esc(b.b)}</p>`:''}${b.u?`<a class="btn" target="_blank" rel="noopener" href="${esc(su(b.u))}" style="justify-self:start">${esc(b.l||'Selengkapnya')}</a>`:''}</section>`}).join('');
+let DB_TS=0;
+const PROMOS=[{c:'#E4002B',a:'DP ringan',b:'DP mulai 10%',d:'Untuk Xpander & XFORCE'},{c:'#1d2430',a:'Bunga spesial',b:'0% tahun pertama',d:'Pajero Sport & Triton'},{c:'#3b3f48',a:'Trade-in',b:'Cashback Rp 10 jt',d:'Tukar tambah merek apa pun'}];
+const TX={role:'Sales Executive Mitsubishi · Surabaya',title:'Konsultasi bersama Dani',tag:'Saya bantu pilih unit, hitung simulasi kredit, dan atur test drive sampai serah terima.',addr:ADDR,pin:'1234',h1:'Senin–Sabtu 08.30–17.00',h2:'Minggu 09.00–15.00',vt:'Video dari Dani',st:'Ikuti Dani di sosial media'};
+const LINKS=[{l:'Instagram',ak:'',u:''},{l:'TikTok',ak:'',u:''},{l:'YouTube',ak:'',u:''},{l:'Website',ak:'',u:''}];
+let LSO=LSN.slice(1);S.ao={};
+const M={videos:VID,blocks:BLK,rate:RATE,sales:SALES,tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,links:LINKS,cars:CARS};
+const ap=(a,b)=>{if(Array.isArray(b)){a.length=0;a.push(...b)}};
+const applyLs=()=>{LSN.length=0;LSN.push('Semua leasing & bank',...LSO)};
+(()=>{let e={};try{e=JSON.parse($('#cfg').textContent)||{}}catch(x){}const l=load('mcfg',null),D=l&&(l.ts||0)>=(e.ts||0)?l:e;if(!D||!D.ts)return;
+Object.assign(SALES,D.sales||{});Object.assign(RATE,D.rate||{});Object.assign(TX,D.tx||{});Object.assign(IMG,D.img||{});
+['banners','posters','promos','used','testi','links','blocks','videos'].forEach(k=>ap(M[k],D[k]));
+if(D.leasing){LSO=D.leasing;applyLs()}
+if(D.cars&&D.cars.length){const old=CARS.slice();ap(CARS,D.cars.map(o=>Object.assign({t:'MPV',c:[['Putih','#F4F5F7']]},old.find(x=>x.id===o.id)||{},o)))}
+ADDR=TX.addr||ADDR;PIN=TX.pin||PIN;DB_TS=D.ts})();
+const cfgObj=()=>({ts:Date.now(),sales:{w:SALES.w},tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,links:LINKS,leasing:LSO,cars:CARS,blocks:BLK,videos:VID,rate:RATE});
+const persist=()=>{const o=cfgObj();try{localStorage.setItem('mcfg',JSON.stringify(o))}catch(x){toast('Penyimpanan penuh. Unduh file dulu, lalu kecilkan foto.')}return o};
+const OP={go:['home','cat','sim','td','sh','used'],tr:['MT','AT','CVT'],bb:['Bensin','Diesel'],car:CARS.map(c=>c.id)};
+const FS={banners:[['img','Foto banner (1600×800)','img'],['t','Judul'],['s','Teks kecil'],['go','Tombol menuju halaman',OP.go]],
+posters:[['img','Poster vertikal (720×1150)','img'],['t','Judul promo'],['car','Mobil untuk simulasi',OP.car]],
+promos:[['a','Label kecil'],['b','Judul besar'],['d','Keterangan'],['c','Warna latar (mis. #E4002B)']],
+used:[['img','Foto unit','img'],['n','Nama unit'],['b','Merek'],['y','Tahun','number'],['km','Kilometer','number'],['p','Harga (Rp)','number'],['tr','Transmisi',OP.tr],['wr','Warna'],['bb','Bahan bakar',OP.bb],['pj','Pajak berlaku s.d.'],['sold','Terjual (kosong = tersedia, mis. Des 2026)']],
+testi:[['n','Nama dan kota'],['u','Mobil'],['t','Testimoni','area']]};
+const NEW={banners:()=>({img:'',t:'Judul banner',s:'',go:'cat'}),posters:()=>({img:'',car:CARS[0].id,t:'Judul promo'}),promos:()=>({c:'#E4002B',a:'Label',b:'Judul',d:'Keterangan'}),used:()=>({img:'',b:'Mitsubishi',n:'Nama unit',y:2022,km:30000,p:200e6,tr:'AT',wr:'Putih',bb:'Bensin',pj:''}),testi:()=>({n:'',u:'',t:''})};
+const SN={banners:'Banner utama',posters:'Poster promo vertikal',promos:'Kartu promo bulan ini',used:'Mobil bekas',testi:'Testimoni'};
+const gp=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],M);
+const sp=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((a,x)=>a[x],M)[l]=v};
+const fld=(p,lb,ty)=>{let v=gp(p);v=v==null?'':v;
+if(ty==='img')return `<label>${lb}<span class="row" style="gap:10px;justify-content:flex-start">${v?`<img src="${esc(v)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px">`:'<span class="tt">BELUM ADA FOTO</span>'}<input type="file" accept="image/*" data-up="${p}">${v?`<button type="button" class="btn g" style="padding:4px 10px" data-a="ic" data-p="${p}">Hapus foto</button>`:''}</span><input data-p="${p}" placeholder="atau tempel link foto (https://...)" value="${String(v).startsWith('data:')?'':esc(v)}"></label>`;
+if(ty==='cl')return `<label>${lb}<input data-p="${p}" data-ty="cl" value="${esc((Array.isArray(v)?v:[]).map(x=>x.join(':')).join(', '))}"></label>`;
+if(ty==='chk')return `<label class="ck"><input type="checkbox" data-p="${p}" ${v===false?'':'checked'}>${lb}</label>`;
+if(ty==='dec')return `<label>${lb}<input data-p="${p}" data-ty="dec" inputmode="decimal" value="${esc(v)}"></label>`;
+if(Array.isArray(ty))return `<label>${lb}<select data-p="${p}">${opt(ty,v)}</select></label>`;
+if(ty==='area')return `<label>${lb}<textarea data-p="${p}">${esc(v)}</textarea></label>`;
+return `<label>${lb}<input data-p="${p}" ${ty==='number'?'type="number" inputmode="numeric"':''} value="${esc(v)}"></label>`};
+const dl=(txt,name,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()};
+function buildHtml(){const o=persist(),c=document.documentElement.cloneNode(true);c.querySelector('#app').innerHTML='';['#bn','#dn','#sh','#cb'].forEach(x=>c.querySelector(x).innerHTML='');c.querySelector('#ov').className='ov';c.querySelector('#ts').className='toast';c.querySelector('#cfg').textContent=JSON.stringify(o).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
+document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.s)S.ao[e.target.dataset.s]=e.target.open},true);
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.up){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=/banners/.test(d.up)?1280:900,k=Math.min(1,m/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);sp(d.up,c.toDataURL('image/jpeg',.74));persist();render();toast('Foto tersimpan')};im.onerror=()=>toast('File bukan gambar');im.src=r.result};r.readAsDataURL(f);return}
+if(d.im){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{JSON.parse(r.result);localStorage.setItem('mcfg',r.result);location.reload()}catch(x){toast('File cadangan tidak valid')}};r.readAsText(f);return}
+if(d.p){const p=d.p;if(p==='leasing'){LSO=t.value.split('\n').map(x=>x.trim()).filter(Boolean);applyLs()}else{const y=t.dataset.ty,v=y==='cl'?pcl(t.value):y==='dec'?(parseFloat(String(t.value).replace(',','.'))||0):t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;sp(p,v);if(p==='tx.addr')ADDR=v;if(p==='tx.pin')PIN=v}persist();if(t.placeholder&&t.placeholder.startsWith('atau'))render()}});
+
+/* ===== DASBOR ADMIN v2 ===== */
+OP.ty=['MPV','SUV','Pickup','Niaga'];OP.pl=['Beranda atas','Beranda bawah','Katalog','Simulasi','Showroom'];
+FS.cars=[['img','Foto mobil (opsional, PNG/JPG)','img'],['n','Nama mobil'],['t','Tipe',OP.ty],['p','Harga OTR (Rp)','number'],['tag','Label (Terlaris / Baru)'],['eng','Mesin'],['hp','Tenaga'],['tr','Transmisi'],['st','Jumlah kursi','number'],['fu','Konsumsi BBM'],['c','Warna (Nama:#hex, pisahkan dengan koma)','cl'],['d','Deskripsi','area']];
+FS.blocks=[['on','Tampilkan blok ini','chk'],['pl','Tampil di halaman',OP.pl],['st','Gaya',['Kartu','Merah','Gelap']],['h','Judul'],['b','Teks (boleh beberapa baris)','area'],['img','Foto','img'],['vid','Link video YouTube'],['l','Teks tombol'],['u','Link tombol (https://, tel:, mailto:)']];
+NEW.cars=()=>({id:'m'+Date.now().toString(36),img:'',n:'Mobil baru',t:'MPV',p:300e6,tag:'Baru',eng:'',hp:'',tr:'',st:7,fu:'',d:'',c:[['Putih','#F4F5F7'],['Hitam','#1A1B1F']]});
+NEW.blocks=()=>({on:true,pl:'Beranda bawah',st:'Kartu',h:'Judul blok',b:'',img:'',vid:'',l:'',u:''});
+SN.cars='Katalog mobil baru';SN.blocks='Blok kustom (teks, foto, video, tombol)';
+const carx=(c,ci)=>c.img?`<img class="car" src="${esc(c.img)}" alt="${esc(c.n)}" style="object-fit:contain;aspect-ratio:5/2">`:car(c.t,(c.c[ci]||c.c[0])[1]);
+const pcl=s=>{const a=String(s).split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const[i,...r]=x.split(':'),h=r.join(':').trim();return[i.trim(),/^#[0-9a-f]{3,8}$/i.test(h)?h:'#888888']});return a.length?a:[['Putih','#F4F5F7']]};
+const fx=()=>{OP.car.length=0;OP.car.push(...CARS.map(c=>c.id));if(!get(S.sim.id))S.sim.id=CARS[0].id;if(S.h>=CARS.length)S.h=0;S.hc=0;S.cmp=S.cmp.filter(get)};
+const sub=(k,it)=>k==='cars'?jt(it.p)+' · '+it.t:k==='used'?rp(it.p)+(it.sold?' · Terjual':' · Tersedia'):k==='blocks'||k==='videos'?it.pl+(it.on===false?' · Nonaktif':''):k==='banners'?'Menuju: '+it.go:k==='posters'?it.car:k==='promos'?it.a:k==='links'?(it.u||'link belum diisi'):k==='testi'?it.u:'';
+const itm=(k,it,i,n)=>{const key=k+'.'+i,t=it.n||it.t||it.h||it.l||it.b||'Item '+(i+1),b=(l,d,x)=>`<button class="btn g sm" data-a="${l}" data-k="${k}" data-id="${i}" ${d?`data-d="${d}"`:''} ${x?'disabled':''}>`;
+return `<details class="it" data-s="${key}" ${S.ao[key]?'open':''}><summary>${it.img?`<img class="th" alt="" src="${esc(it.img)}">`:'<i class="th"></i>'}<span><b>${esc(t)}</b><small>${esc(sub(k,it))}</small></span></summary><div class="fl">${FS[k].map(f=>fld(key+'.'+f[0],f[1],f[2])).join('')}<div class="row" style="gap:8px">${b('lm',-1,!i)}↑ Naik</button>${b('lm',1,i>=n-1)}↓ Turun</button>${b('lx')}Hapus</button></div></div></details>`};
+const sec=(k,note)=>{const A=M[k];return `<details class="ad" data-s="${k}" ${S.ao[k]!==false?'open':''}><summary>${SN[k]}<em>${A.length}</em></summary>${note?`<small class="nt">${note}</small>`:''}${A.map((it,i)=>itm(k,it,i,A.length)).join('')}<button class="btn g" style="margin:10px 0 16px" data-a="la" data-k="${k}">+ Tambah</button></details>`};
+const box=a=>`<div class="ad" style="padding:16px"><div class="fl">${a}</div></div>`,wrp=a=>`<div style="display:grid;gap:12px">${a}</div>`;
+const TA=[['bd','Beranda'],['kt','Katalog'],['bk','Mobil bekas'],['bl','Blok kustom'],['pf','Profil'],['sv','Sosmed & video'],['pg','Pengaturan'],['dt','Publikasi & data']];
+V.adm=()=>{if(!S.ok)return V.crm();const A=S.at||'bd',td=new Date().toISOString().slice(0,10),on=l=>l.st!=='Closing'&&l.st!=='Batal',mb=JSON.stringify(cfgObj()).length/1e6;
+const P={bd:()=>wrp(sec('banners','Foto 1600×800 px. Tombol menuju halaman yang dipilih.')+sec('posters','Poster vertikal 720×1150 px; tombolnya membuka simulasi untuk mobil terpilih.')+sec('promos')+sec('testi')),
+kt:()=>wrp(sec('cars','Tanpa foto, tampil ilustrasi bawaan sesuai tipe dan warna pertama. Hapus/urutkan bebas, minimal 1 mobil.')),
+bk:()=>wrp(sec('used','Kosongkan kolom Terjual untuk unit yang masih tersedia.')),
+bl:()=>wrp(sec('blocks','Blok bebas: isi hanya yang perlu (judul, teks, foto, video YouTube, tombol link), lalu pilih halaman tampilnya. Urutan mengikuti daftar ini.')),
+sv:()=>wrp(sec('videos','Letakkan video vertikal 9:16. Tempel link TikTok (alamat lengkap yang memuat /video/), YouTube Shorts, Instagram Reel, atau file .mp4. Link pendek vm.tiktok.com belum bisa disematkan.')+sec('links','Tampil sebagai kartu "Ikuti Dani" di Beranda dan tombol di footer. Kosongkan link untuk menyembunyikan.')+box(fld('tx.vt','Judul bagian video')+fld('tx.st','Judul bagian sosmed'))),
+pf:()=>wrp(box(fld('sales.w','No. WhatsApp (format 62812...)')+fld('tx.role','Jabatan dan lokasi')+fld('tx.title','Judul kartu konsultasi')+fld('tx.tag','Teks kartu konsultasi','area')+fld('tx.addr','Alamat showroom','area')+fld('tx.h1','Jam buka (baris 1)')+fld('tx.h2','Jam buka (baris 2)')+fld('img.dani','Foto Dani','img')+fld('img.showroom','Foto showroom (16:9)','img'))),
+pg:()=>box(fld('rate.n','Bunga flat kredit mobil baru (% per tahun)','dec')+fld('rate.u','Bunga flat mobil bekas (% per tahun)','dec')+`<label>Mitra pembiayaan (satu per baris)<textarea data-p="leasing">${esc(LSO.join('\n'))}</textarea></label>`+fld('tx.pin','PIN dasbor')+'<small class="nt" style="margin:0">PIN hanya pengaman ringan di sisi browser. Ganti PIN bawaan 1234 sebelum website dibagikan.</small>'),
+dt:()=>box(`<b>Publikasikan perubahan</b><small class="nt" style="margin:0">Semua edit tersimpan otomatis di perangkat ini. Agar tampil untuk semua pengunjung, unduh website terbaru lalu unggah file itu ke tempat website ini dihosting (ganti index.html).</small><button class="btn" data-a="dl">Unduh website terbaru (.html)</button><div class="row ctc"><button class="btn g" data-a="jx">Cadangan .json</button><label class="btn g" style="text-align:center;cursor:pointer;margin:0;display:block">Pulihkan<input type="file" accept="application/json" data-im="1" hidden></label><button class="btn g" data-a="rs">Reset</button></div><small class="nt" style="margin:0;${mb>4?'color:var(--red)':''}">Ukuran konten: ${mb.toFixed(1)} MB (batas aman ±4 MB). Jika penuh, kecilkan foto atau pakai link foto.</small>`)};
+return `<h2 style="margin-top:6px">Dasbor admin <a data-a="go" data-id="crm">Lead</a></h2><div class="sg"><div><b>${S.ld.filter(on).length}</b><small>Lead aktif</small></div><div><b>${S.ld.filter(l=>l.fu&&l.fu<=td&&on(l)).length}</b><small>Follow-up jatuh tempo</small></div><div><b>${CARS.length}</b><small>Mobil di katalog</small></div><div><b>${USED.filter(u=>!u.sold).length}</b><small>Bekas tersedia</small></div></div><div class="aw"><nav class="pills an">${TA.map(([id,l])=>`<button class="pill ${A===id?'on':''}" data-a="at" data-id="${id}">${l}</button>`).join('')}</nav><div>${P[A]()}</div></div><div class="row" style="margin:16px 0"><button class="btn" style="flex:1" data-a="go" data-id="home">Lihat hasilnya</button><button class="btn g" style="flex:1" data-a="dl">Unduh website</button></div>`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,k=t.dataset.k,i=+t.dataset.id;
+if(a==='at'){S.at=t.dataset.id;render();return}
+if(a==='la'){M[k].push(NEW[k]());S.ao[k+'.'+(M[k].length-1)]=1;fx();persist();render();toast('Item ditambahkan');return}
+if(a==='lx'){if(k==='cars'&&CARS.length<2){toast('Minimal 1 mobil');return}if(!confirm('Hapus item ini?'))return;M[k].splice(i,1);fx();persist();render();return}
+if(a==='lm'){const A=M[k],j=i+ +t.dataset.d;if(j<0||j>=A.length)return;[A[i],A[j]]=[A[j],A[i]];S.ao[k+'.'+i]=0;S.ao[k+'.'+j]=1;fx();persist();render();return}
+if(a==='ic'){sp(t.dataset.p,'');persist();render();return}
+if(a==='dl'){dl(buildHtml(),'index.html','text/html');toast('Website terbaru diunduh');return}
+if(a==='jx'){dl(JSON.stringify(persist(),null,1),'cadangan-konten-dani.json','application/json');return}
+if(a==='rs'&&confirm('Kembalikan semua konten ke versi bawaan file ini?')){try{localStorage.removeItem('mcfg')}catch(x){}location.reload()}});
+
+/* ===== VIDEO 9:16 & SOSMED ===== */
+if(!VID.length)VID.push({on:true,t:'Video TikTok Dani',u:'',c:'',pl:'Beranda'});
+FS.videos=[['on','Tampilkan video ini','chk'],['t','Judul video'],['u','Link video (TikTok, YouTube Shorts, Instagram Reel, atau .mp4)'],['c','Keterangan singkat'],['pl','Tampil di halaman',['Beranda','Showroom','Katalog']]];
+NEW.videos=()=>({on:true,t:'Video baru',u:'',c:'',pl:'Beranda'});
+FS.links=[['l','Nama platform (Instagram, TikTok, ...)'],['ak','Nama akun (mis. @dani.mitsubishi)'],['u','Alamat link (https://...)']];
+NEW.links=()=>({l:'Facebook',ak:'',u:''});
+SN.videos='Video vertikal 9:16 (TikTok / Reels / Shorts)';SN.links='Sosial media';
+const vemb=u=>{u=String(u||'').trim();let m;
+if(m=u.match(/tiktok\.com\/.*?video\/(\d+)/))return`<iframe title="TikTok" loading="lazy" allowfullscreen allow="encrypted-media;picture-in-picture" src="https://www.tiktok.com/embed/v2/${m[1]}"></iframe>`;
+if(m=u.match(/(?:youtu\.be\/|shorts\/|v=|embed\/)([\w-]{11})/))return`<iframe title="YouTube" loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/${m[1]}?playsinline=1"></iframe>`;
+if(m=u.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/))return`<iframe title="Instagram" loading="lazy" allowfullscreen src="https://www.instagram.com/reel/${m[1]}/embed"></iframe>`;
+if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return`<video controls playsinline preload="metadata" src="${esc(su(u))}"></video>`;
+return`<a target="_blank" rel="noopener" href="${esc(su(u))}">Tonton video di sumbernya</a>`};
+const vids=pl=>{const a=VID.filter(v=>v.on!==false&&v.pl===pl&&v.u);return a.length?`<h2>${esc(TX.vt)}</h2><div class="vs">${a.map(v=>`<div class="vc"><div class="vf">${vemb(v.u)}</div>${v.t?`<b style="font-size:13.5px">${esc(v.t)}</b>`:''}${v.c?`<small>${esc(v.c)}</small>`:''}</div>`).join('')}</div>`:''};
+const SCL={instagram:'#C13584',tiktok:'#111',youtube:'#F00',facebook:'#1877F2',whatsapp:'#25D366'};
+const soc=()=>{const a=LINKS.filter(x=>x.u);return a.length?`<h2>${esc(TX.st)}</h2><div class="soc">${a.map(x=>`<a class="so" target="_blank" rel="noopener" href="${esc(su(x.u))}"><i style="background:${SCL[String(x.l).toLowerCase()]||'var(--red)'}">${esc(String(x.l||'?')[0].toUpperCase())}</i><span><b>${esc(x.l)}</b><small>${esc(x.ak||'Buka profil')}</small></span></a>`).join('')}</div>`:''};
+S.ok=TX.pin?0:1;
+if(location.hash==='#admin')S.v='adm';
+render();
+</script>
+</body>
+</html>
