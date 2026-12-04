@@ -97,13 +97,12 @@ input[type=range]{accent-color:var(--red);width:100%;padding:0;border:0}
 .me{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--red);border-radius:22px;padding:18px;display:grid;gap:12px;margin-top:16px}
 .me q{font-weight:800;font-size:18px;letter-spacing:-.02em;quotes:none}
 .cp{display:flex;gap:6px;flex-wrap:wrap}.cp span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--ln)}
-.lg{overflow:hidden;margin:0 -16px;padding:2px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.lgt{display:flex;gap:8px;width:max-content;animation:lgm 40s linear infinite}.lg:hover .lgt,.lg:active .lgt{animation-play-state:paused}
-@keyframes lgm{to{transform:translateX(calc(-50% - 4px))}}
+.lg{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab;margin:0 -16px;padding:2px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lg::-webkit-scrollbar{display:none}.lgt{display:flex;gap:8px;width:max-content;padding:0 16px}
 .lg span{flex:0 0 104px;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;min-height:92px;padding:10px 6px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);font-weight:800;font-size:10.5px;letter-spacing:-.02em;line-height:1.15}
 .lg img{width:36px;height:36px;border-radius:9px;object-fit:contain;background:#fff;padding:3px;display:block}
 .lb{display:grid;place-items:center;min-width:36px;height:36px;padding:0 7px;border-radius:9px;font:800 11px/1 Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.lg{overflow-x:auto}.lgt i{display:none!important}}
+
 .sig{text-align:center;color:var(--mu);font-size:12.5px;padding:32px 0 8px}.sig b{display:block;color:var(--ink);font:italic 400 26px Georgia,serif;margin:2px 0}
 .ld{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:grid;gap:8px}.ld.od{border-color:var(--red)}.ld select,.ld input{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-width:0;width:100%}.tt{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.04em}.sc .ld{flex:0 0 78%;max-width:320px;scroll-snap-align:start}.bnr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:16px}.bi{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/8;cursor:pointer;background:#15171C}
 .ph{position:absolute;inset:0}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph.sq{position:relative;inset:auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden}
@@ -349,6 +348,14 @@ if(e.target.id!=='fm')return;
 if(!f.j){toast('Pilih jam kunjungan');return}apptSave(Object.assign(f,{k:'Test drive'}))});
 document.addEventListener('input',e=>{const k={uq:'q',ub:'b',up:'p',uy:'y',ut:'t',us:'s'}[e.target.id];if(k){S.uf[k]=e.target.value;$('#ul').innerHTML=ulist()}if(e.target.id==='udp'||e.target.id==='utn')ucalc()});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(!d.l)return;const l=S.ld.find(x=>String(x.id)===d.id);if(!l)return;l[d.l]=e.target.value;save('ml',S.ld);if(d.l!=='nt')render()});
+/* Mitra pembiayaan: bergerak pelan sendiri, bisa digeser jari/mouse. Berhenti saat disentuh, lanjut 3 detik setelah dilepas. */
+(()=>{const SP=.35,rm=matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;let hold=0,until=0,dx=0,sx=0,sl=0,pos=-1,el=null;
+const stop=()=>{hold=1},go=()=>{hold=0;until=performance.now()+3000};
+const loop=t=>{const g=$('.lg');if(g!==el){el=g;pos=-1;if(g){g.addEventListener('touchstart',stop,{passive:true});g.addEventListener('touchend',go,{passive:true});g.addEventListener('mouseenter',stop);g.addEventListener('mouseleave',()=>{dx=0;go()});
+g.addEventListener('mousedown',e=>{dx=1;sx=e.clientX;sl=g.scrollLeft;e.preventDefault()});addEventListener('mousemove',e=>{if(dx&&el){el.scrollLeft=sl-(e.clientX-sx);pos=-1}});addEventListener('mouseup',()=>{dx=0});
+g.addEventListener('scroll',()=>{const h=g.scrollWidth/2;if(h>0&&g.scrollLeft>=h){g.scrollLeft-=h;pos=-1}else if(g.scrollLeft<=0&&hold){g.scrollLeft+=h;pos=-1}},{passive:true})}}
+if(g&&!rm&&!hold&&t>until&&!document.hidden){if(pos<0)pos=g.scrollLeft;pos+=SP;g.scrollLeft=pos;if(Math.abs(g.scrollLeft-pos)>2)pos=g.scrollLeft}
+requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 setInterval(()=>{const b=$('#bnr');if(!b||S.v!=='home')return;const w=b.clientWidth+10;b.scrollTo({left:b.scrollLeft+w>=b.scrollWidth-5?0:b.scrollLeft+w,behavior:'smooth'})},5000);
 let sx=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#hero'))sx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{if(!e.target.closest('#hero')||!sx)return;const d=e.changedTouches[0].clientX-sx;sx=0;if(Math.abs(d)>50){S.h=(S.h+(d<0?1:-1)+CARS.length)%CARS.length;S.hc=0;render()}});
