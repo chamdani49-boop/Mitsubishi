@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
 .top>div{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo i{width:26px;height:26px;position:relative;display:block}
 .logo i::before,.logo i::after,.logo b{content:"";position:absolute;width:11px;height:11px;background:var(--red);transform:rotate(45deg)}
 .logo i::before{left:7.5px;top:0}.logo i::after{left:0;top:13px}.logo b{left:15px;top:13px}
@@ -210,7 +210,7 @@ main{padding:28px 24px}.hero{grid-template-columns:1fr 1.2fr;align-items:center;
 </head>
 <body>
 <header class="top"><div>
-<div class="logo"><i><b></b></i>MITSUBISHI<span class="dn">Dani · Sales<br>Executive</span></div>
+<div class="logo" data-a="go" data-id="home" aria-label="Kembali ke Beranda"><i><b></b></i>MITSUBISHI<span class="dn">Dani · Sales<br>Executive</span></div>
 <nav class="nav" id="dn"></nav>
 <button class="tg" data-a="go" data-id="fav" aria-label="Favorit"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></button><button class="tg" data-a="theme" aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
 </div></header>
