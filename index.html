@@ -35,7 +35,7 @@ h2{font-size:20px;margin:28px 0 12px;display:flex;justify-content:space-between;
 h2 a{font-size:13px;color:var(--red);font-weight:600;cursor:pointer}
 .hero{background:var(--dk);color:#fff;border-radius:26px;padding:22px 20px 18px;position:relative;overflow:hidden;display:grid;gap:8px;touch-action:pan-y}
 .hero::before{content:"";position:absolute;right:-60px;top:-40px;width:60%;height:140%;background:var(--red);transform:skewX(-18deg);opacity:.92;transition:.4s}
-.hero>*{position:relative}
+.hero>*{position:relative;transition:opacity .22s ease,transform .22s ease}.hero.hsw>*{opacity:0;transform:translateX(var(--hx,0))}.hero.hnoT>*{transition:none}.hcw{display:grid}.hcw>.car{grid-area:1/1;transition:opacity .32s ease,transform .32s ease}.hcw>.car.hin{opacity:0;transform:scale(.985)}.hcw>.car.hout{opacity:0}.hero .chip{transition:transform .2s,box-shadow .2s}
 .hero h1{font-size:34px;font-weight:800}
 .hero p{color:#ffffffb8;max-width:34ch;font-size:13.5px}
 .hero .car{width:100%;max-width:640px;margin:6px auto 0;transition:.3s;filter:drop-shadow(0 14px 18px #0006)}
@@ -116,7 +116,7 @@ input[type=range]{accent-color:var(--red);width:100%;padding:0;border:0}
 @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.promo{flex-basis:300px}.spec{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:900px){
 body{padding-bottom:40px}.bn{display:none}.nav{display:flex}.tg{margin-left:0}
-main{padding:28px 24px}.hero{grid-template-columns:1fr 1.2fr;align-items:center;padding:44px 48px;gap:20px}.hero h1{font-size:56px}.hero .car{grid-column:2;grid-row:1/6}
+main{padding:28px 24px}.hero{grid-template-columns:1fr 1.2fr;align-items:center;padding:44px 48px;gap:20px}.hero h1{font-size:56px}.hero .hcw{grid-column:2;grid-row:1/6}
 .grid{grid-template-columns:repeat(3,1fr)}.sc{margin:0;padding:0}.promo{flex:1;max-width:none}
 .two{grid-template-columns:1.2fr 1fr}.cmpbar{left:50%;right:auto;transform:translateX(-50%);bottom:24px;width:460px}
 .ov{align-items:center}.sh{width:760px;border-radius:28px}.sh::before{display:none}.toast{bottom:32px}}
@@ -472,7 +472,7 @@ const mq=()=>{const v=String(TX.map||'').trim();return v&&!/^https?:|<iframe/i.t
 const mlink=()=>{const v=String(TX.map||'').trim();return /^https?:/i.test(v)&&!msrc()?v:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mq())};
 const mapf=()=>`<iframe title="Peta lokasi showroom" style="border:0;width:100%;height:320px;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="${esc(msrc()||'https://maps.google.com/maps?q='+encodeURIComponent(mq())+'&z=16&hl=id&output=embed')}"></iframe>`;
 const V={
-home(){const c=CARS[S.h]||CARS[0],col=c.c[S.hc]||c.c[0];return `${bnr()}${blk('Beranda atas')}<section class="hero" id="hero"><div class="row"><small style="font-weight:600;opacity:.8">${esc(c.tag)} · ${esc(c.t)}</small><div class="hn"><button data-a="hn" data-id="-1" aria-label="Sebelumnya">${ic('l')}</button><button data-a="hn" data-id="1" aria-label="Berikutnya">${ic('r')}</button></div></div><h1>${esc(c.n)}</h1><p>${esc(c.d)}</p><div class="price">${vl(c)?'Mulai ':''}${jt(vmin(c))}${vl(c)?` <small style="font-weight:600;opacity:.75;font-size:13px">· ${vl(c).length} tipe</small>`:''}</div>${carx(c,S.hc)}<div class="row">${c.c.map((x,i)=>`<button class="chip ${i===S.hc?'on':''}" style="background:${esc(x[1])}" data-a="hc" data-id="${i}" aria-label="${esc(x[0])}"></button>`).join('')}<span style="font-size:12.5px;opacity:.8">${esc(col[0])}</span></div><div class="row"><button class="btn" data-a="open" data-id="${esc(c.id)}">Lihat detail</button><button class="btn g" data-a="tdc" data-id="${esc(c.id)}">Test drive</button></div></section>
+home(){return `${bnr()}${blk('Beranda atas')}<section class="hero" id="hero">${heroIn()}</section>
 ${TX.hp===false?'':`<h2>${esc(TX.sPromo)}</h2><div class="sc">${PROMOS.map(p=>`<div class="promo" style="background:${esc(p.c)}"><small>${esc(p.a)}</small><b>${esc(p.b)}</b><small>${esc(p.d)}</small></div>`).join('')}</div>`}
 ${vids('Beranda')}${soc()}<section class="me${TX.mimg?' hi':''}" style="margin:28px 0 0">${TX.mimg?`<div class="mei"><img src="${esc(TX.mimg)}" alt="${esc(TX.title)}" loading="lazy" onerror="this.closest('section').classList.remove('hi');this.parentNode.remove()"></div>`:''}<div class="mec"><div class="row">${av()}<div><h3>${esc(TX.title)}</h3><small style="color:var(--mu)">${esc(TX.role)}</small></div></div><p style="color:var(--mu)">${esc(TX.tag)}</p><div class="cp">${[TX.b1,TX.b2,TX.b3].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${ost()}<div class="row ctc"><button class="btn" data-a="jt">Atur janji temu dengan Dani</button><a class="btn g" target="_blank" rel="noopener" href="${wa('Halo Kak Dani, saya mau konsultasi Mitsubishi.')}">Chat Dani</a><button class="btn g" data-a="vcf">Simpan kontak</button></div></div></section>
 ${TX.ht===false?'':`<h2>${esc(TX.sTesti)}</h2><div class="sc">${TESTI.map(t=>`<div class="ld">${TX.lt?`<span class="tt">${esc(TX.lt)}</span>`:''}<p style="margin:0">${esc(t.t)}</p><small style="color:var(--mu)">${esc(t.n)} · ${esc(t.u)}</small></div>`).join('')}</div>`}
@@ -507,8 +507,8 @@ else if(a==='cmp'){e.stopPropagation();const i=S.cmp.indexOf(id);if(i>=0)S.cmp.s
 else if(a==='cc'){S.cmp=[];render()}
 else if(a==='cs'){const[x,y]=S.cmp.map(get),r=(l,f)=>`<tr><td>${l}</td><td>${esc(f(x))}</td><td>${esc(f(y))}</td></tr>`;sheet(`<button class="x" data-a="close">${ic('x')}</button><h2 style="margin-top:6px">Bandingkan</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${carx(x,0,1)}${carx(y,0,1)}</div><table><tr><th></th><th>${esc(x.n)}</th><th>${esc(y.n)}</th></tr>${r('Harga mulai',c=>jt(vmin(c)))+r('Jumlah tipe',c=>vl(c)?vl(c).length:1)}${r('Mesin',c=>c.eng)}${r('Tenaga',c=>c.hp)}${r('Transmisi',c=>c.tr)}${r('Kursi',c=>c.st)}${r('Konsumsi',c=>c.fu)}</table>`)}
 else if(a==='ty'){S.ty=id;$('#pl').innerHTML=pills();$('#gr').innerHTML=list()}
-else if(a==='hn'){S.h=(S.h+ +id+CARS.length)%CARS.length;S.hc=0;render()}
-else if(a==='hc'){S.hc=+id;render()}
+else if(a==='hn'){heroCar(+id)}
+else if(a==='hc'){heroColor(+id)}
 else if(a==='dc'){detail(id,+t.dataset.i)}
 else if(a==='pdf'){pdfOpen(id)}
 else if(a==='vpl'){vplay(t)}
@@ -551,7 +551,7 @@ if(g&&!rm&&!hold&&t>until&&!document.hidden){if(pos<0)pos=g.scrollLeft;pos+=SP;g
 requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 setInterval(()=>{const b=$('#bnr');if(!b||S.v!=='home')return;const w=b.clientWidth+10;b.scrollTo({left:b.scrollLeft+w>=b.scrollWidth-5?0:b.scrollLeft+w,behavior:'smooth'})},5000);
 let sx=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#hero'))sx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{if(!e.target.closest('#hero')||!sx)return;const d=e.changedTouches[0].clientX-sx;sx=0;if(Math.abs(d)>50){S.h=(S.h+(d<0?1:-1)+CARS.length)%CARS.length;S.hc=0;render()}});
+document.addEventListener('touchend',e=>{if(!e.target.closest('#hero')||!sx)return;const d=e.changedTouches[0].clientX-sx;sx=0;if(Math.abs(d)>50){heroCar(d<0?1:-1)}});
 
 /* ===== KONTEN & ADMIN ===== */
 const VID=[],BLK=[],RATE={n:5.5,u:8};
@@ -647,6 +647,18 @@ NEW.blocks=()=>({on:true,pl:'Beranda bawah',st:'Kartu',h:'Judul blok',b:'',img:'
 SN.cars='Katalog mobil baru';SN.leasing='Mitra pembiayaan (bank & leasing)';
 FS.leasing=[['on','Tampilkan di website','chk'],['n','Nama mitra'],['kt','Jenis',['Bank','Leasing']],['img','Logo (PNG/JPG, latar transparan atau putih)','img'],['d','Situs resmi untuk logo otomatis (mis. adira.co.id)'],['k','Teks cadangan bila logo tidak ada'],['c','Warna kotak cadangan (mis. #0060AF)']];
 NEW.leasing=()=>({on:true,n:'Mitra baru',kt:'Leasing',img:'',d:'',k:'',c:'#E4002B'});SN.blocks='Blok kustom (teks, foto, video, tombol)';
+const heroIn=()=>{const c=CARS[S.h]||CARS[0],col=c.c[S.hc]||c.c[0];return `<div class="row"><small style="font-weight:600;opacity:.8">${esc(c.tag)} · ${esc(c.t)}</small><div class="hn"><button data-a="hn" data-id="-1" aria-label="Sebelumnya">${ic('l')}</button><button data-a="hn" data-id="1" aria-label="Berikutnya">${ic('r')}</button></div></div><h1>${esc(c.n)}</h1><p>${esc(c.d)}</p><div class="price">${vl(c)?'Mulai ':''}${jt(vmin(c))}${vl(c)?` <small style="font-weight:600;opacity:.75;font-size:13px">· ${vl(c).length} tipe</small>`:''}</div><div class="hcw">${carx(c,S.hc)}</div><div class="row">${c.c.map((x,i)=>`<button class="chip ${i===S.hc?'on':''}" style="background:${esc(x[1])}" data-a="hc" data-id="${i}" aria-label="${esc(x[0])}"></button>`).join('')}<span class="hcn" style="font-size:12.5px;opacity:.8">${esc(col[0])}</span></div><div class="row"><button class="btn" data-a="open" data-id="${esc(c.id)}">Lihat detail</button><button class="btn g" data-a="tdc" data-id="${esc(c.id)}">Test drive</button></div>`};
+const hsrc=(c,ci)=>{const m=/src="([^"]+)"/.exec(carx(c,ci));return m?m[1].replace(/&amp;/g,'&'):''};
+const hpre=src=>new Promise(r=>{if(!src)return r();const im=new Image();let d=0;const f=()=>{if(!d){d=1;r()}};im.onload=im.onerror=f;im.src=src;if(im.decode)im.decode().then(f,f);setTimeout(f,700)});
+let HSW=0;
+async function heroColor(i){const h=$('#hero'),w=h&&h.querySelector('.hcw');if(!w){S.hc=i;render();return}if(i===S.hc)return;const c=CARS[S.h]||CARS[0];S.hc=i;const tk=++HSW;
+h.querySelectorAll('.chip').forEach((b,k)=>b.classList.toggle('on',k===i));const n=h.querySelector('.hcn');if(n)n.textContent=(c.c[i]||c.c[0])[0];
+const nw=carx(c,i),old=w.querySelector('.car');if(old&&old.outerHTML===nw)return;await hpre(hsrc(c,i));if(tk!==HSW)return;
+const t=document.createElement('div');t.innerHTML=nw;const ne=t.firstElementChild;if(!ne)return;w.style.minHeight=w.offsetHeight+'px';ne.classList.add('hin');w.appendChild(ne);if(old){old.classList.add('hout')}
+requestAnimationFrame(()=>requestAnimationFrame(()=>ne.classList.remove('hin')));setTimeout(()=>{if(tk!==HSW)return;w.querySelectorAll('.car.hout').forEach(x=>x.remove());w.style.minHeight=''},380)}
+async function heroCar(d){const h=$('#hero');S.h=(S.h+d+CARS.length)%CARS.length;S.hc=0;if(!h){render();return}const tk=++HSW,c=CARS[S.h]||CARS[0];
+h.style.minHeight=h.offsetHeight+'px';h.classList.add('hsw');h.style.setProperty('--hx',(d>0?-18:18)+'px');await Promise.all([hpre(hsrc(c,0)),new Promise(r=>setTimeout(r,200))]);if(tk!==HSW)return;
+h.innerHTML=heroIn();h.style.setProperty('--hx',(d>0?18:-18)+'px');void h.offsetWidth;h.classList.add('hnoT');void h.offsetWidth;h.classList.remove('hnoT');requestAnimationFrame(()=>{h.classList.remove('hsw');h.style.removeProperty('--hx');setTimeout(()=>{if(tk===HSW)h.style.minHeight=''},320)})}
 const carx=(c,ci,cd)=>{const pc=((c.c||[])[ci]||[])[2],src=pc||c.img||(cd?((c.c||[]).find(x=>x[2])||[])[2]:'');return src?`<img class="car" src="${esc(src)}" alt="${esc(c.n)}" style="object-fit:contain;height:auto">`:car(c.t,(c.c[ci]||c.c[0])[1])};
 const carx0=(c,ci)=>c.img?`<img class="car" src="${esc(c.img)}" alt="${esc(c.n)}" style="object-fit:contain;height:auto">`:car(c.t,(c.c[ci]||c.c[0])[1]);
 const pcl=s=>{const a=String(s).split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const[i,...r]=x.split(':'),h=r.join(':').trim();return[i.trim(),/^#[0-9a-f]{3,8}$/i.test(h)?h:'#888888']});return a.length?a:[['Putih','#F4F5F7']]};
