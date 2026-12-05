@@ -134,7 +134,7 @@ main{padding:28px 24px}.hero{grid-template-columns:1fr 1.2fr;align-items:center;
 .fl{display:grid;gap:12px;padding:4px 0 12px}
 .ad label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--mu)}.ad label.ck{display:flex;gap:10px;align-items:center}
 .ad input:not([type=checkbox]):not([type=file]),.ad select,.ad textarea{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;font:inherit;outline:none}
-.ad textarea{min-height:84px;resize:vertical}.ad input:focus,.ad select:focus,.ad textarea:focus{border-color:var(--red)}
+.ad textarea{min-height:84px;max-height:220px;resize:none;touch-action:pan-y;overscroll-behavior:auto}body:has(.svb:not([hidden])){padding-bottom:170px}.ad input:focus,.ad select:focus,.ad textarea:focus{border-color:var(--red)}
 .btn.sm{padding:8px 14px;font-size:13px}.btn:disabled{opacity:.35}
 .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
 .sg div{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px}.sg b{display:block;font-size:26px;letter-spacing:-.03em}.sg small{color:var(--mu)}
