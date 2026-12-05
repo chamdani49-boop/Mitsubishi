@@ -70,6 +70,9 @@ insert into storage.buckets (id, name, public, file_size_limit)
   values ('media', 'media', true, 52428800)
   on conflict (id) do update set public = true, file_size_limit = 52428800;
 
+drop policy if exists "admin lihat file" on storage.objects;
+create policy "admin lihat file" on storage.objects
+  for select to authenticated using (bucket_id = 'media' and public.is_admin());
 drop policy if exists "admin unggah file" on storage.objects;
 create policy "admin unggah file" on storage.objects
   for insert to authenticated with check (bucket_id = 'media' and public.is_admin());
