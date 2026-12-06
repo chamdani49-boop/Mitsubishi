@@ -371,9 +371,9 @@ const jt=n=>'Rp '+(n/1e6).toFixed(0).replace(/\B(?=(\d{3})+$)/g,'.')+' jt';
 const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
 const S={v:'home',q:'',ty:'Semua',so:'rec',fav:load('mf',[]),cmp:[],h:0,hc:0,bk:load('mb',[]),sim:{id:'xpander',dp:20,tn:5,l:'Semua leasing & bank'}};
 const get=id=>CARS.find(c=>c.id===id);
-const SALES={n:'Dani',w:'6281234567890'};
+const SALES_DEF='628993917813',SALES_PH='6281234567890',SALES={n:'Dani',w:SALES_DEF};
 const NOFINAL='Perhitungan ini simulasi sebagai gambaran awal, bukan penawaran final. Persetujuan kredit, bunga, dan cicilan akhir ditentukan oleh pihak pembiayaan (leasing atau bank) setelah data dan unit diverifikasi.';
-const wOk=()=>/^\d{8,15}$/.test(String(SALES.w||''))&&SALES.w!=='6281234567890';
+const wOk=()=>/^\d{8,15}$/.test(String(SALES.w||''))&&SALES.w!==SALES_PH;
 const wa=t=>'https://wa.me/'+SALES.w+'?text='+encodeURIComponent(t);
 const PROV=['Aceh','Sumatera Utara','Sumatera Barat','Riau','Kepulauan Riau','Jambi','Sumatera Selatan','Bangka Belitung','Bengkulu','Lampung','DKI Jakarta','Banten','Jawa Barat','Jawa Tengah','DI Yogyakarta','Jawa Timur','Bali','Nusa Tenggara Barat','Nusa Tenggara Timur','Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara','Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara','Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Selatan','Papua Tengah','Papua Pegunungan'];
 const LSN=['Semua leasing & bank','Adira Finance','BCA Finance','ACC','Mandiri Tunas Finance','BFI Finance','MUF','WOM Finance','CIMB Niaga Auto Finance','Maybank Finance','Bank BCA','Bank Mandiri','Bank BNI','Bank BRI','Bank Permata','Bank Syariah Indonesia'];
@@ -597,7 +597,7 @@ const lgs=()=>{const a=LEAS.filter(x=>x.on!==false&&x.n);if(!a.length)return '';
 const M={leasing:LEAS,videos:VID,blocks:BLK,rate:RATE,sales:SALES,tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,links:LINKS,cars:CARS,office:OFC,gallery:GAL};
 const applyLs=()=>{LSN.length=0;LSN.push('Semua leasing & bank',...LEAS.filter(x=>x.on!==false&&x.n).map(lnm))};
 const applyCfg=D=>{if(!D||!D.ts)return;
-Object.assign(SALES,D.sales||{});Object.assign(RATE,D.rate||{});Object.assign(TX,D.tx||{});Object.assign(IMG,D.img||{});
+Object.assign(SALES,D.sales||{});if(!SALES.w||SALES.w===SALES_PH)SALES.w=SALES_DEF;Object.assign(RATE,D.rate||{});Object.assign(TX,D.tx||{});Object.assign(IMG,D.img||{});
 ['banners','posters','promos','used','testi','office','gallery','links','blocks','videos'].forEach(k=>ap(M[k],D[k]));
 if(Array.isArray(D.leasing)&&D.leasing.length){if(typeof D.leasing[0]==='string'){D.leasing.forEach(x=>{const n=lnm(x);if(!LEAS.some(y=>y.n===n))LEAS.push({on:true,n,kt:'Leasing',img:'',d:(String(x).split('|')[1]||'').trim(),c:'#E4002B'})})}else ap(LEAS,D.leasing)}
 if(D.cars&&D.cars.length){const old=CARS.slice();ap(CARS,D.cars.map(o=>Object.assign({t:'MPV',c:[['Putih','#F4F5F7']]},old.find(x=>x.id===o.id)||{},o)))}
