@@ -756,7 +756,7 @@ if(a==='lm'){const A=M[k],j=i+ +t.dataset.d;if(j<0||j>=A.length)return;[A[i],A[j
 if(a==='ic'){sp(t.dataset.p,'');persist();render();return}
 if(a==='dl'){S.dirty=0;dl(buildHtml(),'index.html','text/html');toast('Website terbaru diunduh');return}
 if(a==='xsv'){if(SBC){publish();return}persist(true);if(S.perr)return;S.dirty=0;dbar();toast('Perubahan tersimpan');render();return}
-if(a==='xcn'){if(!confirm('Batalkan semua perubahan yang belum disimpan?'))return;S.dirty=0;try{sessionStorage.setItem('adt',S.at||'bd')}catch(x){}location.hash='#admin';location.reload();return}
+if(a==='xcn'){if(!confirm('Batalkan semua perubahan yang belum disimpan?'))return;S.dirty=0;try{sessionStorage.setItem('adt',S.at||'bd')}catch(x){}location.reload();return}
 if(a==='jx'){dl(JSON.stringify(persist(true),null,1),'cadangan-konten-dani.json','application/json');return}
 if(a==='rs'&&confirm('Kembalikan semua konten ke versi bawaan file ini?')){try{localStorage.removeItem('mcfg')}catch(x){}location.reload()}});
 
@@ -849,9 +849,9 @@ const ua=new Date().toISOString(),{error}=await c.from('site_config').upsert({id
 catch(e){S.busy=0;dbar();toast('Gagal menyimpan: '+(e.message||e))}}
 async function sbPdf(path,f){try{toast('Mengunggah PDF…');const c=await sbLib(),u=await sbPut(c,f,'pdf');sp(path,u);persist();render();toast('PDF terunggah. Tekan Simpan.')}catch(e){toast('Gagal mengunggah PDF: '+(e.message||e))}}
 S.ok=SBC?0:(TX.pin?0:1);
-if(location.hash==='#admin')S.v='adm';try{const t=sessionStorage.getItem('adt');if(t){S.at=t;if(!SBC)S.ok=1;sessionStorage.removeItem('adt')}}catch(x){}
+const ADM0=location.hash==='#admin';if(ADM0){S.v='adm';try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}try{const t=sessionStorage.getItem('adt');if(t){S.v='adm';S.at=t;if(!SBC)S.ok=1;sessionStorage.removeItem('adt')}}catch(x){}
 render();
-if(SBC){sbFetchCfg();sbFlush();let hs=0;try{hs=!!localStorage.getItem('dani-sb')}catch(x){}if(hs||location.hash==='#admin')sbRestore()}
+if(SBC){sbFetchCfg();sbFlush();let hs=0;try{hs=!!localStorage.getItem('dani-sb')}catch(x){}if(hs||ADM0||S.v==='adm')sbRestore()}
 </script>
 </body>
 </html>
