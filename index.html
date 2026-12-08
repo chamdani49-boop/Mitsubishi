@@ -374,7 +374,7 @@ function ofv(i){const L=ofl(),n=L.length;if(!n)return;i=(i+n)%n;const x=L[i];she
 document.addEventListener('scroll',e=>{const t=e.target;if(!t||t.id!=='ofs')return;const k=t.firstElementChild,n=$('#ofn');if(!k||!n)return;n.textContent=Math.min(t.children.length,Math.round(t.scrollLeft/(k.offsetWidth+10))+1)+'/'+t.children.length},true);
 const ph=(src,l,c)=>`<div class="ph ${c||''}${src?'':' np'}" data-l="${l}">${src?`<img src="${esc(src)}" alt="${l}" onerror="this.parentNode.classList.add('np');this.remove()">`:''}</div>`;
 const av=()=>IMG.dani?`<div class="av" style="background:url('${esc(IMG.dani)}') center/cover"></div>`:'<div class="av">D</div>';
-const bpop=b=>!OP.go.includes(b.go);
+const BPOP='Pop up (perbesar gambar)',bpop=b=>!OP.go.includes(b.go);
 const bnr=()=>`<div class="bnr" id="bnr">${BANNERS.map((b,i)=>`<div class="bi" ${bpop(b)?`data-a="bo" data-id="${i}" style="cursor:zoom-in"`:`data-a="go" data-id="${esc(b.go)}"`}>${ph(b.img,'Banner 1600×800')}<div class="bt"><b>${esc(b.t)}</b><small>${esc(b.s)}</small></div></div>`).join('')}</div>`;
 /* POSTER VERTIKAL (rasio 720x1147). img bisa berupa nama file di folder yang sama, mis. 'poster-xpander.jpg'. car = id mobil untuk simulasi. */
 const POSTERS=[{img:'poster-xpander.jpg',car:'xpander',t:'The New Xpander'}];
@@ -583,11 +583,11 @@ Object.assign(SALES,D.sales||{});if(!SALES.w||SALES.w===SALES_PH)SALES.w=SALES_D
 ['banners','posters','promos','used','testi','office','gallery','links','blocks','videos'].forEach(k=>ap(M[k],D[k]));
 if(Array.isArray(D.leasing)&&D.leasing.length){if(typeof D.leasing[0]==='string'){D.leasing.forEach(x=>{const n=lnm(x);if(!LEAS.some(y=>y.n===n))LEAS.push({on:true,n,kt:'Leasing',img:'',d:(String(x).split('|')[1]||'').trim(),c:'#E4002B'})})}else ap(LEAS,D.leasing)}
 if(D.cars&&D.cars.length){const old=CARS.slice();ap(CARS,D.cars.map(o=>Object.assign({t:'MPV',c:[['Putih','#F4F5F7']]},old.find(x=>x.id===o.id)||{},o)))}
-if(D.plv!==PLV)seedPL();ADDR=TX.addr||ADDR;if(!TX.sn)TX.sn='Mitsubishi Surabaya Lidah Wetan';PIN=TX.pin||PIN;DB_TS=D.ts};
+if(D.plv!==PLV)seedPL();if(D.bpv!==1)BANNERS.forEach(b=>{if(String(b.img||'').trim())b.go=BPOP});ADDR=TX.addr||ADDR;if(!TX.sn)TX.sn='Mitsubishi Surabaya Lidah Wetan';PIN=TX.pin||PIN;DB_TS=D.ts};
 const postCfg=()=>{applyLs();if(!S.sim.t)applyFin(get(S.sim.id));for(let i=TESTI.length-1;i>=0;i--)if(TESTI_CONTOH.includes(TESTI[i].n))TESTI.splice(i,1);
 VID.forEach(v=>{if(v.home==null)v.home=!v.pl||v.pl==='Beranda';if(v.car==null)v.car=''});for(let i=VID.length-1;i>=0;i--)if(!VID[i].u)VID.splice(i,1);};
 (()=>{let e={};try{e=JSON.parse($('#cfg').textContent)||{}}catch(x){}const l=load('mcfg',null);applyCfg(l&&(l.ts||0)>=(e.ts||0)?l:e)})();postCfg();
-const cfgObj=()=>({ts:Date.now(),plv:PLV,sales:{w:SALES.w},tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,office:OFC,gallery:GAL,links:LINKS,leasing:LEAS,cars:CARS,blocks:BLK,videos:VID,rate:RATE});
+const cfgObj=()=>({ts:Date.now(),plv:PLV,bpv:1,sales:{w:SALES.w},tx:TX,img:IMG,banners:BANNERS,posters:POSTERS,promos:PROMOS,used:USED,testi:TESTI,office:OFC,gallery:GAL,links:LINKS,leasing:LEAS,cars:CARS,blocks:BLK,videos:VID,rate:RATE});
 const persist=force=>{S.perr=0;applyLs();const o=cfgObj();if(force!==true){S.dirty=1;dbar();return o}try{localStorage.setItem('mcfg',JSON.stringify(o))}catch(x){if(!SBC){S.perr=1;toast('Penyimpanan penuh. Unduh file dulu, lalu kecilkan foto.')}}return o};
 const OP={go:['home','cat','sim','td','sh','used'],tr:['MT','AT','CVT'],bb:['Bensin','Diesel'],car:CARS.map(c=>c.id)};
 const FS={banners:[['img','Foto banner (1600×800)','img'],['t','Judul'],['s','Teks kecil'],['go','Saat banner diketuk: buka halaman, atau pilih "Pop up (perbesar gambar)" agar gambar tampil besar dengan tombol Hitung simulasi dan Chat Dani',['Pop up (perbesar gambar)',...OP.go]],['car','Mobil untuk tombol Hitung simulasi (dipakai saat Pop up)','carsel']],
