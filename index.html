@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#181A1F" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dani Mitsubishi">
+<meta name="apple-mobile-web-app-title" content="Info Mitsubishi">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#EEF0F3;--sf:#fff;--ink:#14161A;--mu:#6A707B;--ln:#DFE2E7;--red:#E4002B;--dk:#15171C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -881,15 +881,15 @@ S.ok=SBC?0:(TX.pin?0:1);
 const ADM0=location.hash==='#admin';if(ADM0){S.v='adm';try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}try{const t=sessionStorage.getItem('adt');if(t){S.v='adm';S.at=t;if(!SBC)S.ok=1;sessionStorage.removeItem('adt')}}catch(x){}
 render();
 /* ===== POP UP PASANG APLIKASI (PWA) =====
-   Muncul setelah pengunjung aktif membuka website total PWA_MS (default 2 menit per hari),
+   Muncul setelah pengunjung aktif membuka website total PWA_MS (default 1 menit per hari),
    hanya bila browser mendukung pemasangan dan aplikasi belum terpasang. Muncul paling banyak sekali per hari (tutup atau tidak), lalu muncul lagi keesokan harinya. */
-const PWA_MS=120000;let DIP=null,PWT=0;
+const PWA_MS=60000;let DIP=null,PWT=0;
 const pwaStd=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const pwaIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios|opios/i.test(navigator.userAgent);
 const pwaDay=()=>new Date().toDateString(),pwaOff=()=>{try{return localStorage.getItem('pwin')==='1'||localStorage.getItem('pwax')===pwaDay()}catch(e){return false}};
 function pwaHide(){const e=$('#pwa');if(e)e.hidden=true}
-function pwaShow(){if($('#pwa'))return;const ios=!DIP;const e=document.createElement('div');e.id='pwa';e.className='pwa';e.setAttribute('role','dialog');e.setAttribute('aria-label','Pasang aplikasi Dani');
-e.innerHTML=`<img src="icons/icon-192.png" alt=""><div><b>Pasang aplikasi Dani di HP-mu</b><small>${ios?'Ketuk ikon Bagikan di Safari, lalu pilih "Tambah ke Layar Utama". Aplikasi langsung muncul di layar HP.':'Buka katalog, simulasi, dan chat Dani langsung dari layar utama HP, tanpa ketik alamat lagi.'}</small><div class="pb">${ios?'':'<button class="btn" data-a="pwai">Pasang</button>'}<button class="btn g" data-a="pwax">${ios?'Mengerti':'Nanti saja'}</button></div></div>`;
+function pwaShow(){if($('#pwa'))return;const ios=!DIP;const e=document.createElement('div');e.id='pwa';e.className='pwa';e.setAttribute('role','dialog');e.setAttribute('aria-label','Pasang aplikasi Info Mitsubishi');
+e.innerHTML=`<img src="icons/icon-192.png" alt=""><div><b>Pasang aplikasi Info Mitsubishi di HP-mu</b><small>${ios?'Ketuk ikon Bagikan di Safari, lalu pilih "Tambah ke Layar Utama". Aplikasi langsung muncul di layar HP.':'Buka katalog, simulasi, dan chat Dani langsung dari layar utama HP, tanpa ketik alamat lagi.'}</small><div class="pb">${ios?'':'<button class="btn" data-a="pwai">Pasang</button>'}<button class="btn g" data-a="pwax">${ios?'Mengerti':'Nanti saja'}</button></div></div>`;
 document.body.appendChild(e);try{localStorage.setItem('pwax',pwaDay())}catch(x){}}
 addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DIP=ev});
 addEventListener('appinstalled',()=>{DIP=null;pwaHide();try{localStorage.setItem('pwin','1')}catch(x){}});
