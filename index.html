@@ -881,22 +881,22 @@ S.ok=SBC?0:(TX.pin?0:1);
 const ADM0=location.hash==='#admin';if(ADM0){S.v='adm';try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}try{const t=sessionStorage.getItem('adt');if(t){S.v='adm';S.at=t;if(!SBC)S.ok=1;sessionStorage.removeItem('adt')}}catch(x){}
 render();
 /* ===== POP UP PASANG APLIKASI (PWA) =====
-   Muncul setelah pengunjung aktif membuka website total PWA_MS (default 2 menit, dihitung lintas kunjungan),
-   hanya bila browser mendukung pemasangan dan aplikasi belum terpasang. Bila ditutup, muncul lagi setelah 7 hari. */
+   Muncul setelah pengunjung aktif membuka website total PWA_MS (default 2 menit per hari),
+   hanya bila browser mendukung pemasangan dan aplikasi belum terpasang. Muncul paling banyak sekali per hari (tutup atau tidak), lalu muncul lagi keesokan harinya. */
 const PWA_MS=120000;let DIP=null,PWT=0;
 const pwaStd=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const pwaIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios|opios/i.test(navigator.userAgent);
-const pwaOff=()=>{try{return Date.now()-(+localStorage.getItem('pwax')||0)<7*864e5}catch(e){return false}};
-function pwaHide(dis){const e=$('#pwa');if(e)e.hidden=true;if(dis){try{localStorage.setItem('pwax',String(Date.now()))}catch(x){}}}
+const pwaDay=()=>new Date().toDateString(),pwaOff=()=>{try{return localStorage.getItem('pwin')==='1'||localStorage.getItem('pwax')===pwaDay()}catch(e){return false}};
+function pwaHide(){const e=$('#pwa');if(e)e.hidden=true}
 function pwaShow(){if($('#pwa'))return;const ios=!DIP;const e=document.createElement('div');e.id='pwa';e.className='pwa';e.setAttribute('role','dialog');e.setAttribute('aria-label','Pasang aplikasi Dani');
 e.innerHTML=`<img src="icons/icon-192.png" alt=""><div><b>Pasang aplikasi Dani di HP-mu</b><small>${ios?'Ketuk ikon Bagikan di Safari, lalu pilih "Tambah ke Layar Utama". Aplikasi langsung muncul di layar HP.':'Buka katalog, simulasi, dan chat Dani langsung dari layar utama HP, tanpa ketik alamat lagi.'}</small><div class="pb">${ios?'':'<button class="btn" data-a="pwai">Pasang</button>'}<button class="btn g" data-a="pwax">${ios?'Mengerti':'Nanti saja'}</button></div></div>`;
-document.body.appendChild(e)}
+document.body.appendChild(e);try{localStorage.setItem('pwax',pwaDay())}catch(x){}}
 addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DIP=ev});
-addEventListener('appinstalled',()=>{DIP=null;pwaHide(true);try{localStorage.setItem('pwax',String(Date.now()+3650*864e5))}catch(x){}});
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-a="pwai"],[data-a="pwax"]');if(!t)return;if(t.dataset.a==='pwax'){pwaHide(true);return}
-if(DIP){const d=DIP;DIP=null;pwaHide();try{d.prompt();const r=await d.userChoice;if(r&&r.outcome!=='accepted')pwaHide(true)}catch(x){}}});
-try{PWT=+localStorage.getItem('pwat')||0}catch(e){}
-setInterval(()=>{if(document.visibilityState!=='visible'||pwaStd()||$('#pwa'))return;PWT+=5000;try{localStorage.setItem('pwat',String(PWT))}catch(e){}
+addEventListener('appinstalled',()=>{DIP=null;pwaHide();try{localStorage.setItem('pwin','1')}catch(x){}});
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-a="pwai"],[data-a="pwax"]');if(!t)return;if(t.dataset.a==='pwax'){pwaHide();return}
+if(DIP){const d=DIP;DIP=null;pwaHide();try{d.prompt();const r=await d.userChoice;}catch(x){}}});
+try{if(localStorage.getItem('pwad')===pwaDay())PWT=+localStorage.getItem('pwat')||0;else{localStorage.setItem('pwad',pwaDay());localStorage.setItem('pwat','0')}}catch(e){}
+setInterval(()=>{if(document.visibilityState!=='visible'||pwaStd()||$('#pwa'))return;PWT+=5000;try{if(localStorage.getItem('pwad')!==pwaDay()){localStorage.setItem('pwad',pwaDay());PWT=5000}localStorage.setItem('pwat',String(PWT))}catch(e){}
 if(PWT<PWA_MS||pwaOff()||S.v==='adm'||S.v==='crm'||($('#ov')&&$('#ov').classList.contains('on')))return;if(DIP||(pwaIos()&&!pwaStd()))pwaShow()},5000);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(SBC){sbFetchCfg();sbFlush();let hs=0;try{hs=!!localStorage.getItem('dani-sb')}catch(x){}if(hs||ADM0||S.v==='adm')sbRestore()}
