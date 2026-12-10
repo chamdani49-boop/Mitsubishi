@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Dani · Sales Executive Mitsubishi Surabaya",
-  "short_name": "Dani Mitsubishi",
+  "name": "Info Mitsubishi",
+  "short_name": "Info Mitsubishi",
   "description": "Katalog, simulasi kredit, test drive, dan chat langsung dengan Dani, Sales Executive Mitsubishi Surabaya.",
   "lang": "id",
   "start_url": "./",
@@ -11,8 +11,23 @@
   "background_color": "#ffffff",
   "theme_color": "#E4002B",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
